@@ -415,5 +415,36 @@
    "title": "Streamer Awards 2026 winners against Kick and Twitch watch time and follower growth",
    "url": "https://playersells.com/learn/did-the-most-watched-nominee-win-streamer-awards-2026-measured"
   }
+ },
+ {
+  "slug": "iraq-telegram-block-2026-channel-views",
+  "title": "Iraq's Telegram block of November 2026: views per post and subscribers of Iraqi channels",
+  "summary": "Iraq's Communications and Media Commission ordered Telegram blocked on 16 November 2026. For 169 Arabic-language public channels that name Iraq, and for comparison groups of other Arabic-language channels, this dataset gives the change in views per post between the ten days before and the ten days after the order, a daily index, combined subscriber counts, splits by posting frequency and subject, and a post-by-post check by publication day. The median Iraqi channel lost 21.0% of its views per post while the comparison channels moved +0.9%; subscriber counts did not fall.",
+  "measured": "Daily readings of public channel previews, 12 October to 27 November 2026 (UTC); post-by-post reading on 27 November 2026",
+  "temporal_coverage": "2026-10-12/2026-11-27",
+  "keywords": [
+   "telegram",
+   "iraq",
+   "internet censorship",
+   "platform block",
+   "channel views",
+   "messaging apps",
+   "middle east"
+  ],
+  "files": {
+   "group_comparison.csv": 4,
+   "daily_index.csv": 14,
+   "subscribers.csv": 3,
+   "by_posting_frequency.csv": 4,
+   "iraqi_channels_by_subject.csv": 3,
+   "posts_by_publication_day.csv": 13
+  },
+  "published_at": [
+   "https://playersells.com/learn/how-much-did-iraqs-telegram-block-cut-channel-views-measured"
+  ],
+  "cite": {
+   "title": "Iraq's Telegram block of November 2026: views per post and subscribers of Iraqi channels",
+   "url": "https://playersells.com/learn/how-much-did-iraqs-telegram-block-cut-channel-views-measured"
+  }
  }
 ]

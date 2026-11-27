@@ -67,6 +67,7 @@ PAGES = {
     "streamer-awards-2026": "/learn/where-do-streamer-awards-2026-nominees-stream-kick-and-twitch-measured",
     "bluesky-election-night-2026": "/learn/how-long-did-blueskys-election-night-spike-last-34033-accounts-measured",
     "streamer-awards-2026-winners": "/learn/did-the-most-watched-nominee-win-streamer-awards-2026-measured",
+    "iraq-telegram-block-2026": "/learn/how-much-did-iraqs-telegram-block-cut-channel-views-measured",
 }
 X_INSIGHTS_JSON = "/insights/data.json"
 # Kaggle dataset ids are <owner>/<slug>; the owner is the Kaggle username or organisation.
@@ -828,6 +829,54 @@ def build_streamer_awards_winners(d: Path) -> dict:
     return out
 
 
+def build_iraq_telegram_block(d: Path) -> dict:
+    """Views per post and subscribers of Iraqi Telegram channels around the block order of 16 Nov 2026 (published 27 Nov 2026)."""
+    out = {}
+    k = "iraq-telegram-block-2026"
+    mon = {"Oct": 10, "Nov": 11}
+
+    def iso(label):
+        _, m, day = label.split(" ")
+        return f"2026-{mon[m]:02d}-{int(day):02d}"
+
+    t = table_by_header(k, ['Group', 'Channels', 'Median change in views per post', 'Middle half of channels', 'Lost more than 20%', 'Lost more than 50%', 'Same test ten days earlier'])
+    rows = []
+    for r in t["rows"]:
+        lo, hi = pct_range(r[3])
+        rows.append([r[0], num(r[1]), num(r[2]), lo, hi, num(r[4]), num(r[5]), num(r[6])])
+    out["group_comparison.csv"] = write_csv(
+        d / "group_comparison.csv",
+        ["group", "channels", "median_change_views_per_post_pct", "middle_half_low_pct", "middle_half_high_pct",
+         "share_lost_more_than_20_pct", "share_lost_more_than_50_pct", "same_test_ten_days_earlier_pct"], rows)
+    t = table_by_header(k, ['Day (UTC)', 'Iraqi channels', 'Arabic, another country named', 'Arabic, no country named'])
+    out["daily_index.csv"] = write_csv(
+        d / "daily_index.csv",
+        ["day_utc", "weekday", "iraqi_channels_index", "another_country_named_index", "no_country_named_index"],
+        [[iso(r[0]), r[0].split(" ")[0], num(r[1]), num(r[2]), num(r[3])] for r in t["rows"]])
+    t = table_by_header(k, ['Group', 'Channels', 'Subscribers, Nov 5', 'Subscribers, Nov 15', 'Subscribers, Nov 26', 'Change, Nov 5 to 15', 'Change, Nov 15 to 26'])
+    out["subscribers.csv"] = write_csv(
+        d / "subscribers.csv",
+        ["group", "channels", "subscribers_nov_5", "subscribers_nov_15", "subscribers_nov_26", "change_nov_5_to_15_pct",
+         "change_nov_15_to_26_pct"],
+        [[r[0], num(r[1]), num(r[2]), num(r[3]), num(r[4]), num(r[5]), num(r[6])] for r in t["rows"]])
+    t = table_by_header(k, ['Posts per day', 'Iraqi channels', 'Median change, Iraqi', 'Comparison channels', 'Median change, comparison'])
+    out["by_posting_frequency.csv"] = write_csv(
+        d / "by_posting_frequency.csv",
+        ["posts_per_day", "iraqi_channels", "iraqi_median_change_pct", "comparison_channels", "comparison_median_change_pct"],
+        [[r[0], num(r[1]), num(r[2]), num(r[3]), num(r[4])] for r in t["rows"]])
+    t = table_by_header(k, ['Iraqi channels by subject', 'Channels', 'Median change in views per post', 'Lost more than 20%'])
+    out["iraqi_channels_by_subject.csv"] = write_csv(
+        d / "iraqi_channels_by_subject.csv",
+        ["subject", "channels", "median_change_views_per_post_pct", "share_lost_more_than_20_pct"],
+        [[r[0], num(r[1]), num(r[2]), num(r[3])] for r in t["rows"]])
+    t = table_by_header(k, ['Posts published on (UTC)', 'Iraqi channels', 'Arabic, another country named'])
+    out["posts_by_publication_day.csv"] = write_csv(
+        d / "posts_by_publication_day.csv",
+        ["published_day_utc", "weekday", "iraqi_channels_index", "another_country_named_index"],
+        [[iso(r[0]), r[0].split(" ")[0], num(r[1]), num(r[2])] for r in t["rows"]])
+    return out
+
+
 BUILDERS = {
     "social-follower-percentiles-2026-10": build_follower_percentiles,
     "kick-twitch-category-viewing-2026-09-26": build_kick_twitch_viewing,
@@ -843,6 +892,7 @@ BUILDERS = {
     "streamer-awards-2026-nominees-kick-twitch": build_streamer_awards,
     "bluesky-election-night-2026-large-accounts": build_bluesky_election_night,
     "streamer-awards-2026-winners-watch-time": build_streamer_awards_winners,
+    "iraq-telegram-block-2026-channel-views": build_iraq_telegram_block,
 }
 
 
@@ -980,6 +1030,15 @@ def checks() -> list[str]:
     sw_f = {r["group"]: r for r in rows_of(OUT / "streamer-awards-2026-winners-watch-time" / "follower_growth.csv")}
     expect("Streamer Awards winners, winners' follower growth after", float(sw_f["Won an award"]["median_growth_nov_12_to_16_pct"]), 0.24, 0.001)
     expect("Streamer Awards winners, category rows", len(rows_of(OUT / "streamer-awards-2026-winners-watch-time" / "category_results.csv")), 28)
+
+    iq_g = {r["group"]: r for r in rows_of(OUT / "iraq-telegram-block-2026-channel-views" / "group_comparison.csv")}
+    expect("Iraq Telegram block, Iraqi median change", float(iq_g["Iraqi channels"]["median_change_views_per_post_pct"]), -21.0, 0.001)
+    expect("Iraq Telegram block, comparison median change", float(iq_g["Both comparison groups"]["median_change_views_per_post_pct"]), 0.9, 0.001)
+    expect("Iraq Telegram block, Iraqi channels compared", int(iq_g["Iraqi channels"]["channels"]), 129)
+    iq_d = {r["day_utc"]: r for r in rows_of(OUT / "iraq-telegram-block-2026-channel-views" / "daily_index.csv")}
+    expect("Iraq Telegram block, index on 20 Nov", float(iq_d["2026-11-20"]["iraqi_channels_index"]), 74.6, 0.001)
+    expect("Iraq Telegram block, daily rows", len(iq_d), 14)
+    expect("Iraq Telegram block, publication-day rows", len(rows_of(OUT / "iraq-telegram-block-2026-channel-views" / "posts_by_publication_day.csv")), 13)
 
     xp = rows_of(OUT / "x-engagement-benchmarks-2026-10" / "engagement_rate_percentiles.csv")
     if int(xp[0]["accounts"]) != 152187:

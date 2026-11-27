@@ -1,0 +1,235 @@
+{
+ "title": "Iraq Telegram Block 2026 Channel Views",
+ "subtitle": "Views per post on 169 Iraqi channels before and after the 16 November 2026 block order",
+ "id": "playersells/iraq-telegram-block-2026-channel-views",
+ "licenses": [
+  {
+   "name": "CC-BY-4.0"
+  }
+ ],
+ "keywords": [
+  "telegram",
+  "iraq",
+  "internet censorship",
+  "platform block",
+  "channel views",
+  "messaging apps",
+  "middle east"
+ ],
+ "description": "Iraq's Communications and Media Commission ordered Telegram blocked on 16 November 2026. For 169 Arabic-language public channels that name Iraq, and for comparison groups of other Arabic-language channels, this dataset gives the change in views per post between the ten days before and the ten days after the order, a daily index, combined subscriber counts, splits by posting frequency and subject, and a post-by-post check by publication day. The median Iraqi channel lost 21.0% of its views per post while the comparison channels moved +0.9%; subscriber counts did not fall.\n\nPanel: every public channel the PlayerSells Telegram directory labels as Arabic-language and read on at least 15 days between 1 and 26 November 2026 (2,164 channels, 2,146 after removing 18 flagged as adult).\n\nViews per post: the average public view counter of the posts shown on a channel's public preview page (about the latest 20 posts), taken at the last reading of each day.\n\nGroups: the directory has no country field for Telegram. A channel counts as Iraqi when its title, description or username contains Iraq, the Iraqi flag or the name of an Iraqi city or governorate, in Arabic or English, and no other Arab country (169 channels). 214 channels name another Arab country and 1,760 name none.\n\nComparison: each channel's median daily reading in the ten days after the order (17 to 26 November) divided by its median in the ten days before (6 to 15 November); channels need at least 3 readings in each window and a starting level of at least 50 views.\n\nPost-by-post check: on 27 November 2026 the previews of 383 channels (Iraqi and another-country groups) were read post by post back to 4 November, 70,375 posts with a view counter. Aggregates only; no channel is named in the files.\n\nLimitations:\n- Country comes from keywords, not from where a channel's readers are; Iraqi channels that never name the country sit in the comparison groups.\n- A public view counter does not show the viewer's location, so views through a VPN, from the Kurdistan Region and from abroad cannot be separated.\n- Views per post is an average over the posts on the preview page and lags for channels that post rarely.\n- The directory read fewer channels per day after 16 November, evenly across groups; the comparison covers the first ten days only.\n- Jordan blocked Telegram on the same day but the panel has no channels that can be identified as Jordanian.\n- PlayerSells collects these numbers with its own crawlers. They describe what those crawlers read, not a census of any platform.\n- Counts shown by the platforms (followers, subscribers, views, viewers) are taken as displayed. PlayerSells cannot separate real people from bots, embedded players or inflated counts.\n\nPublished at https://playersells.com/learn/how-much-did-iraqs-telegram-block-cut-channel-views-measured\n\nSource: PlayerSells (https://playersells.com). License CC BY 4.0.",
+ "resources": [
+  {
+   "path": "group_comparison.csv",
+   "description": "Change in views per post, 17 to 26 November against 6 to 15 November 2026, for Iraqi channels and the comparison groups, with the same test run ten days earlier.",
+   "schema": {
+    "fields": [
+     {
+      "name": "group",
+      "type": "string",
+      "description": "Iraqi channels, Arabic channels naming another country, Arabic channels naming no country, or both comparison groups together"
+     },
+     {
+      "name": "channels",
+      "type": "integer",
+      "description": "Channels with at least 3 daily readings in both windows"
+     },
+     {
+      "name": "median_change_views_per_post_pct",
+      "type": "number",
+      "description": "Median across channels of the change in views per post, percent"
+     },
+     {
+      "name": "middle_half_low_pct",
+      "type": "number",
+      "description": "First quartile of that change, percent"
+     },
+     {
+      "name": "middle_half_high_pct",
+      "type": "number",
+      "description": "Third quartile of that change, percent"
+     },
+     {
+      "name": "share_lost_more_than_20_pct",
+      "type": "number",
+      "description": "Share of channels whose views per post fell by more than 20%, percent"
+     },
+     {
+      "name": "share_lost_more_than_50_pct",
+      "type": "number",
+      "description": "Share of channels whose views per post fell by more than 50%, percent"
+     },
+     {
+      "name": "same_test_ten_days_earlier_pct",
+      "type": "number",
+      "description": "Median change of 6 to 15 November against 27 October to 5 November, percent"
+     }
+    ]
+   }
+  },
+  {
+   "path": "daily_index.csv",
+   "description": "Daily median of views per post as a percentage of each channel's own 6 to 15 November median (100 = no change), 13 to 26 November 2026.",
+   "schema": {
+    "fields": [
+     {
+      "name": "day_utc",
+      "type": "datetime",
+      "description": "Day (UTC)"
+     },
+     {
+      "name": "weekday",
+      "type": "string",
+      "description": "Day of the week"
+     },
+     {
+      "name": "iraqi_channels_index",
+      "type": "number",
+      "description": "Index for Iraqi channels"
+     },
+     {
+      "name": "another_country_named_index",
+      "type": "number",
+      "description": "Index for Arabic channels naming another Arab country"
+     },
+     {
+      "name": "no_country_named_index",
+      "type": "number",
+      "description": "Index for Arabic channels naming no country"
+     }
+    ]
+   }
+  },
+  {
+   "path": "subscribers.csv",
+   "description": "Combined subscriber counts on 5, 15 and 26 November 2026 for channels with a count on all three dates.",
+   "schema": {
+    "fields": [
+     {
+      "name": "group",
+      "type": "string",
+      "description": "Channel group"
+     },
+     {
+      "name": "channels",
+      "type": "integer",
+      "description": "Channels with a subscriber count on all three dates"
+     },
+     {
+      "name": "subscribers_nov_5",
+      "type": "integer",
+      "description": "Combined subscribers on 5 November 2026"
+     },
+     {
+      "name": "subscribers_nov_15",
+      "type": "integer",
+      "description": "Combined subscribers on 15 November 2026"
+     },
+     {
+      "name": "subscribers_nov_26",
+      "type": "integer",
+      "description": "Combined subscribers on 26 November 2026"
+     },
+     {
+      "name": "change_nov_5_to_15_pct",
+      "type": "number",
+      "description": "Change from 5 to 15 November, percent"
+     },
+     {
+      "name": "change_nov_15_to_26_pct",
+      "type": "number",
+      "description": "Change from 15 to 26 November, percent"
+     }
+    ]
+   }
+  },
+  {
+   "path": "by_posting_frequency.csv",
+   "description": "Median change in views per post by how often a channel posts, Iraqi channels against the comparison groups.",
+   "schema": {
+    "fields": [
+     {
+      "name": "posts_per_day",
+      "type": "string",
+      "description": "Posting frequency band (rate over the posts on the preview page at the latest reading)"
+     },
+     {
+      "name": "iraqi_channels",
+      "type": "integer",
+      "description": "Iraqi channels in the band"
+     },
+     {
+      "name": "iraqi_median_change_pct",
+      "type": "number",
+      "description": "Median change in views per post, Iraqi channels, percent"
+     },
+     {
+      "name": "comparison_channels",
+      "type": "integer",
+      "description": "Comparison channels in the band"
+     },
+     {
+      "name": "comparison_median_change_pct",
+      "type": "number",
+      "description": "Median change in views per post, comparison channels, percent"
+     }
+    ]
+   }
+  },
+  {
+   "path": "iraqi_channels_by_subject.csv",
+   "description": "Median change in views per post of Iraqi channels by subject (keywords in title, description and username).",
+   "schema": {
+    "fields": [
+     {
+      "name": "subject",
+      "type": "string",
+      "description": "News, Education or Everything else"
+     },
+     {
+      "name": "channels",
+      "type": "integer",
+      "description": "Iraqi channels with the subject"
+     },
+     {
+      "name": "median_change_views_per_post_pct",
+      "type": "number",
+      "description": "Median change in views per post, percent"
+     },
+     {
+      "name": "share_lost_more_than_20_pct",
+      "type": "number",
+      "description": "Share of channels whose views per post fell by more than 20%, percent"
+     }
+    ]
+   }
+  },
+  {
+   "path": "posts_by_publication_day.csv",
+   "description": "Post-by-post check: median across channels of the views on posts published each day, as a percentage of the channel's median for posts published 6 to 15 November (read on 27 November 2026).",
+   "schema": {
+    "fields": [
+     {
+      "name": "published_day_utc",
+      "type": "datetime",
+      "description": "Day the posts were published (UTC)"
+     },
+     {
+      "name": "weekday",
+      "type": "string",
+      "description": "Day of the week"
+     },
+     {
+      "name": "iraqi_channels_index",
+      "type": "number",
+      "description": "Index for Iraqi channels"
+     },
+     {
+      "name": "another_country_named_index",
+      "type": "number",
+      "description": "Index for Arabic channels naming another Arab country"
+     }
+    ]
+   }
+  }
+ ]
+}
