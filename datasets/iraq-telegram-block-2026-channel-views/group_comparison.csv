@@ -1,0 +1,5 @@
+group,channels,median_change_views_per_post_pct,middle_half_low_pct,middle_half_high_pct,share_lost_more_than_20_pct,share_lost_more_than_50_pct,same_test_ten_days_earlier_pct
+Iraqi channels,129,-21.0,-39.5,3.4,50.4,12.4,2.0
+"Arabic, another country named",159,-1.9,-14.1,6.0,12.6,1.9,-2.6
+"Arabic, no country named",1213,1.2,-12.3,9.5,17.6,3.2,1.4
+Both comparison groups,1372,0.9,-12.6,9.3,17.0,3.1,1.1
