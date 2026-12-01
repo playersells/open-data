@@ -68,6 +68,7 @@ PAGES = {
     "bluesky-election-night-2026": "/learn/how-long-did-blueskys-election-night-spike-last-34033-accounts-measured",
     "streamer-awards-2026-winners": "/learn/did-the-most-watched-nominee-win-streamer-awards-2026-measured",
     "iraq-telegram-block-2026": "/learn/how-much-did-iraqs-telegram-block-cut-channel-views-measured",
+    "gta-vi-launch-2026": "/learn/how-long-did-the-gta-vi-streaming-boom-last-kick-twitch-measured",
 }
 X_INSIGHTS_JSON = "/insights/data.json"
 # Kaggle dataset ids are <owner>/<slug>; the owner is the Kaggle username or organisation.
@@ -877,6 +878,73 @@ def build_iraq_telegram_block(d: Path) -> dict:
     return out
 
 
+def build_gta_vi_launch(d: Path) -> dict:
+    """GTA VI and GTA V watch time on Kick and Twitch around the GTA VI launch of 18 to 19 Nov 2026 (published 1 Dec 2026)."""
+    out = {}
+    k = "gta-vi-launch-2026"
+    mon = {"Sep": 9, "Oct": 10, "Nov": 11}
+
+    def iso(label):
+        m, day = label.split(" ")
+        return f"2026-{mon[m]:02d}-{int(day):02d}"
+
+    def span(label):
+        """'Nov 18 to 24 (launch week)' -> ('2026-11-18', '2026-11-24'); 'Oct 21 to Nov 17 (before)' -> ('2026-10-21', '2026-11-17')."""
+        m = re.match(r"^(\w{3}) (\d+) to (?:(\w{3}) )?(\d+)", label)
+        m1, d1, m2, d2 = m.group(1), int(m.group(2)), m.group(3) or m.group(1), int(m.group(4))
+        return f"2026-{mon[m1]:02d}-{d1:02d}", f"2026-{mon[m2]:02d}-{d2:02d}"
+
+    def val_change(text):
+        """'24.90 (+35.3%)' -> (24.9, 35.3); '18.41' -> (18.41, None)."""
+        if " (" in text:
+            return num_and_paren(text)
+        return num(text), None
+
+    t = table_by_header(k, ['Day (UTC)', 'Kick watch time, all channels (million hours)', 'GTA VI (million hours)', 'GTA VI share', 'Channels mainly streaming GTA VI', 'GTA V (million hours)'])
+    out["kick_daily.csv"] = write_csv(
+        d / "kick_daily.csv",
+        ["day_utc", "kick_watch_time_million_hours", "gta_vi_million_hours", "gta_vi_share_pct",
+         "channels_mainly_streaming_gta_vi", "gta_v_million_hours"],
+        [[iso(r[0]), num(r[1]), num(r[2]), num(r[3]), num(r[4]), num(r[5])] for r in t["rows"]])
+    t = table_by_header(k, ['Period', 'Days', 'All Kick (million hours a day)', 'GTA VI', 'GTA V', 'Everything else', 'GTA VI share'])
+    rows = []
+    for r in t["rows"]:
+        start, end = span(r[0])
+        total, total_chg = val_change(r[2])
+        g5, g5_chg = val_change(r[4])
+        rest, rest_chg = val_change(r[5])
+        rows.append([r[0].split(" (")[1].rstrip(")").replace(" ", "_"), start, end, num(r[1]), total, total_chg,
+                     num(r[3]), g5, g5_chg, rest, rest_chg, num(r[6])])
+    out["kick_periods.csv"] = write_csv(
+        d / "kick_periods.csv",
+        ["period", "start_day_utc", "end_day_utc", "days", "kick_million_hours_per_day", "kick_change_vs_before_pct",
+         "gta_vi_million_hours_per_day", "gta_v_million_hours_per_day", "gta_v_change_vs_before_pct",
+         "everything_else_million_hours_per_day", "everything_else_change_vs_before_pct", "gta_vi_share_pct"], rows)
+    t = table_by_header(k, ['GTA V regulars on Kick', 'Still streamed', 'Streamed GTA V on any day', 'Streamed GTA VI on any day', 'GTA V watch time', 'GTA V streaming days', 'All their watch time'])
+    rows = []
+    for r in t["rows"]:
+        name, _, rest = r[0].partition(" (")
+        start, end = span(rest.rstrip(")"))
+        group = "launch" if name.startswith("GTA VI launch") else "one_month_earlier"
+        week = 1 if "week 1" in name else 2
+        rows.append([group, week, start, end, num(r[1]), num(r[2]), num(r[3]), num(r[4]), num(r[5]), num(r[6])])
+    out["kick_gta5_regulars.csv"] = write_csv(
+        d / "kick_gta5_regulars.csv",
+        ["comparison", "week", "start_day_utc", "end_day_utc", "still_streamed_pct", "streamed_gta_v_any_day_pct",
+         "streamed_gta_vi_any_day_pct", "gta_v_watch_time_change_pct", "gta_v_streaming_days_change_pct",
+         "all_watch_time_change_pct"], rows)
+    t = table_by_header(k, ['Twitch, top 30 streams per category', 'Days', 'GTA VI (million hours a day)', 'GTA V (million hours a day)', 'GTA V change'])
+    rows = []
+    for r in t["rows"]:
+        start, end = span(r[0])
+        rows.append([r[0].split(" (")[1].rstrip(")").replace(" ", "_"), start, end, num(r[1]), num(r[2]), num(r[3]), num(r[4])])
+    out["twitch_top_streams_periods.csv"] = write_csv(
+        d / "twitch_top_streams_periods.csv",
+        ["period", "start_day_utc", "end_day_utc", "days", "gta_vi_million_hours_per_day", "gta_v_million_hours_per_day",
+         "gta_v_change_vs_before_pct"], rows)
+    return out
+
+
 BUILDERS = {
     "social-follower-percentiles-2026-10": build_follower_percentiles,
     "kick-twitch-category-viewing-2026-09-26": build_kick_twitch_viewing,
@@ -893,6 +961,7 @@ BUILDERS = {
     "bluesky-election-night-2026-large-accounts": build_bluesky_election_night,
     "streamer-awards-2026-winners-watch-time": build_streamer_awards_winners,
     "iraq-telegram-block-2026-channel-views": build_iraq_telegram_block,
+    "gta-vi-launch-kick-twitch-2026": build_gta_vi_launch,
 }
 
 
@@ -1039,6 +1108,23 @@ def checks() -> list[str]:
     expect("Iraq Telegram block, index on 20 Nov", float(iq_d["2026-11-20"]["iraqi_channels_index"]), 74.6, 0.001)
     expect("Iraq Telegram block, daily rows", len(iq_d), 14)
     expect("Iraq Telegram block, publication-day rows", len(rows_of(OUT / "iraq-telegram-block-2026-channel-views" / "posts_by_publication_day.csv")), 13)
+
+    gv_d = {r["day_utc"]: r for r in rows_of(OUT / "gta-vi-launch-kick-twitch-2026" / "kick_daily.csv")}
+    expect("GTA VI launch, daily rows", len(gv_d), 14)
+    expect("GTA VI launch, Kick share on 19 Nov", float(gv_d["2026-11-19"]["gta_vi_share_pct"]), 66.4, 0.001)
+    expect("GTA VI launch, channels on 19 Nov", int(gv_d["2026-11-19"]["channels_mainly_streaming_gta_vi"]), 30434)
+    expect("GTA VI launch, Kick share on 30 Nov", float(gv_d["2026-11-30"]["gta_vi_share_pct"]), 13.2, 0.001)
+    gv_p = {r["period"]: r for r in rows_of(OUT / "gta-vi-launch-kick-twitch-2026" / "kick_periods.csv")}
+    expect("GTA VI launch, launch week share", float(gv_p["launch_week"]["gta_vi_share_pct"]), 46.4, 0.001)
+    expect("GTA VI launch, Kick launch week change", float(gv_p["launch_week"]["kick_change_vs_before_pct"]), 35.3, 0.001)
+    expect("GTA VI launch, Kick week two change", float(gv_p["week_two"]["kick_change_vs_before_pct"]), 7.6, 0.001)
+    expect("GTA VI launch, GTA V launch week change", float(gv_p["launch_week"]["gta_v_change_vs_before_pct"]), -31.3, 0.001)
+    gv_r = rows_of(OUT / "gta-vi-launch-kick-twitch-2026" / "kick_gta5_regulars.csv")
+    expect("GTA VI launch, regulars rows", len(gv_r), 4)
+    expect("GTA VI launch, regulars tried GTA VI in week 1", float(gv_r[0]["streamed_gta_vi_any_day_pct"]), 24.9, 0.001)
+    expect("GTA VI launch, regulars tried GTA VI in week 2", float(gv_r[1]["streamed_gta_vi_any_day_pct"]), 17.2, 0.001)
+    gv_t = {r["period"]: r for r in rows_of(OUT / "gta-vi-launch-kick-twitch-2026" / "twitch_top_streams_periods.csv")}
+    expect("GTA VI launch, Twitch GTA V week two change", float(gv_t["week_two"]["gta_v_change_vs_before_pct"]), -67.2, 0.001)
 
     xp = rows_of(OUT / "x-engagement-benchmarks-2026-10" / "engagement_rate_percentiles.csv")
     if int(xp[0]["accounts"]) != 152187:

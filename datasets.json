@@ -446,5 +446,34 @@
    "title": "Iraq's Telegram block of November 2026: views per post and subscribers of Iraqi channels",
    "url": "https://playersells.com/learn/how-much-did-iraqs-telegram-block-cut-channel-views-measured"
   }
+ },
+ {
+  "slug": "gta-vi-launch-kick-twitch-2026",
+  "title": "GTA VI launch on Kick and Twitch, November 2026: daily watch time of GTA VI and GTA V",
+  "summary": "GTA VI launched on 18 to 19 November 2026. This dataset follows the next 13 days on Kick, where the sampler records every live channel, and on Twitch's top streams. It has the daily watch time of Kick and of GTA VI and GTA V on Kick, the number of channels mainly streaming GTA VI, weekly averages against the four weeks before the launch, how many of 8,002 Kick channels that mainly streamed GTA V switched to GTA VI (against the same test a month earlier), and the same weekly view of Twitch's top 30 streams per category. GTA VI took 66.4% of Kick watch time on 19 November and 13.2% on 30 November.",
+  "measured": "Daily watch time per channel from 15-minute samples of Kick and Twitch, 16 September to 30 November 2026 (UTC); daily table 17 to 30 November 2026",
+  "temporal_coverage": "2026-09-16/2026-11-30",
+  "keywords": [
+   "GTA VI",
+   "GTA 6",
+   "Kick",
+   "Twitch",
+   "livestreaming",
+   "watch time",
+   "GTA V"
+  ],
+  "files": {
+   "kick_daily.csv": 14,
+   "kick_periods.csv": 3,
+   "kick_gta5_regulars.csv": 4,
+   "twitch_top_streams_periods.csv": 3
+  },
+  "published_at": [
+   "https://playersells.com/learn/how-long-did-the-gta-vi-streaming-boom-last-kick-twitch-measured"
+  ],
+  "cite": {
+   "title": "GTA VI launch on Kick and Twitch, November 2026: daily watch time of GTA VI and GTA V",
+   "url": "https://playersells.com/learn/how-long-did-the-gta-vi-streaming-boom-last-kick-twitch-measured"
+  }
  }
 ]
