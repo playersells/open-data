@@ -1,0 +1,4 @@
+period,start_day_utc,end_day_utc,days,gta_vi_million_hours_per_day,gta_v_million_hours_per_day,gta_v_change_vs_before_pct
+before,2026-10-21,2026-11-17,28,0.01,1.16,
+launch_week,2026-11-18,2026-11-24,7,12.73,0.35,-69.8
+week_two,2026-11-25,2026-11-30,6,3.8,0.38,-67.2
