@@ -69,6 +69,7 @@ PAGES = {
     "streamer-awards-2026-winners": "/learn/did-the-most-watched-nominee-win-streamer-awards-2026-measured",
     "iraq-telegram-block-2026": "/learn/how-much-did-iraqs-telegram-block-cut-channel-views-measured",
     "gta-vi-launch-2026": "/learn/how-long-did-the-gta-vi-streaming-boom-last-kick-twitch-measured",
+    "game-awards-2026-nominees": "/learn/which-game-awards-2026-nominees-do-streamers-watch-kick-twitch-measured",
 }
 X_INSIGHTS_JSON = "/insights/data.json"
 # Kaggle dataset ids are <owner>/<slug>; the owner is the Kaggle username or organisation.
@@ -945,6 +946,46 @@ def build_gta_vi_launch(d: Path) -> dict:
     return out
 
 
+def build_game_awards_nominees(d: Path) -> dict:
+    """Streaming of the Game of the Year 2026 nominees and the Best Independent Game nominees on Kick and Twitch (published 8 Dec 2026)."""
+    out = {}
+    k = "game-awards-2026-nominees"
+    mon = {"Sep": 9, "Oct": 10, "Nov": 11, "Dec": 12}
+
+    t = table_by_header(k, ['Nominee', 'Kick watch time, Dec 1 to 7 (hours)', 'Kick rank', 'Twitch top streams, Dec 1 to 7 (hours)', 'Twitch rank'])
+    share_row = [r for r in t["rows"] if r[0] == "GTA VI share of the six"]
+    assert len(share_row) == 1
+    noms = [r for r in t["rows"] if r[0] != "GTA VI share of the six"]
+    kick_total = sum(num(r[1]) for r in noms)
+    twitch_total = sum(num(r[3]) for r in noms)
+    assert round(100 * num(noms[0][1]) / kick_total, 1) == num(share_row[0][1])
+    assert round(100 * num(noms[0][3]) / twitch_total, 1) == num(share_row[0][3])
+    out["nominees_week_dec1_7.csv"] = write_csv(
+        d / "nominees_week_dec1_7.csv",
+        ["nominee", "kick_watch_hours", "kick_rank", "kick_share_of_six_pct", "twitch_top_streams_hours", "twitch_rank",
+         "twitch_share_of_six_pct"],
+        [[r[0], num(r[1]), num(r[2]), round(100 * num(r[1]) / kick_total, 2), num(r[3]), num(r[4]),
+          round(100 * num(r[3]) / twitch_total, 2)] for r in noms])
+
+    t = table_by_header(k, ['Nominee', 'Twitch top streams, Sep 1 to Dec 7 (million hours)', 'Share of the six', 'Biggest day on Twitch top streams', 'Kick channels that made it their main game on at least one day'])
+    rows = []
+    for r in t["rows"]:
+        day, _, hours = r[3].partition(": ")
+        m, dd = day.split(" ")
+        rows.append([r[0], num(r[1]), num(r[2]), f"2026-{mon[m]:02d}-{int(dd):02d}", num(hours.replace(" hours", "")), num(r[4])])
+    out["nominees_14_weeks.csv"] = write_csv(
+        d / "nominees_14_weeks.csv",
+        ["nominee", "twitch_top_streams_million_hours", "twitch_share_of_six_pct", "twitch_biggest_day_utc",
+         "twitch_biggest_day_hours", "kick_channels_main_game_on_any_day"], rows)
+
+    t = table_by_header(k, ['Best Independent Game nominee', 'Kick (hours)', 'Kick channels', 'Twitch top streams (hours)'])
+    out["best_independent_game_nominees.csv"] = write_csv(
+        d / "best_independent_game_nominees.csv",
+        ["nominee", "kick_hours", "kick_channels", "twitch_top_streams_hours"],
+        [[r[0], num(r[1]), num(r[2]), num(r[3])] for r in t["rows"]])
+    return out
+
+
 BUILDERS = {
     "social-follower-percentiles-2026-10": build_follower_percentiles,
     "kick-twitch-category-viewing-2026-09-26": build_kick_twitch_viewing,
@@ -962,6 +1003,7 @@ BUILDERS = {
     "streamer-awards-2026-winners-watch-time": build_streamer_awards_winners,
     "iraq-telegram-block-2026-channel-views": build_iraq_telegram_block,
     "gta-vi-launch-kick-twitch-2026": build_gta_vi_launch,
+    "game-awards-2026-nominees-kick-twitch": build_game_awards_nominees,
 }
 
 
@@ -1125,6 +1167,22 @@ def checks() -> list[str]:
     expect("GTA VI launch, regulars tried GTA VI in week 2", float(gv_r[1]["streamed_gta_vi_any_day_pct"]), 17.2, 0.001)
     gv_t = {r["period"]: r for r in rows_of(OUT / "gta-vi-launch-kick-twitch-2026" / "twitch_top_streams_periods.csv")}
     expect("GTA VI launch, Twitch GTA V week two change", float(gv_t["week_two"]["gta_v_change_vs_before_pct"]), -67.2, 0.001)
+
+    ga_w = {r["nominee"]: r for r in rows_of(OUT / "game-awards-2026-nominees-kick-twitch" / "nominees_week_dec1_7.csv")}
+    expect("Game Awards nominees, week rows", len(ga_w), 6)
+    expect("Game Awards nominees, GTA VI Kick hours", int(ga_w["Grand Theft Auto VI"]["kick_watch_hours"]), 13304504)
+    expect("Game Awards nominees, GTA VI Kick share", float(ga_w["Grand Theft Auto VI"]["kick_share_of_six_pct"]), 98.3, 0.05)
+    expect("Game Awards nominees, GTA VI Twitch share", float(ga_w["Grand Theft Auto VI"]["twitch_share_of_six_pct"]), 90.6, 0.05)
+    expect("Game Awards nominees, Control Resonant Kick hours", int(ga_w["Control Resonant"]["kick_watch_hours"]), 1126)
+    ga_l = {r["nominee"]: r for r in rows_of(OUT / "game-awards-2026-nominees-kick-twitch" / "nominees_14_weeks.csv")}
+    expect("Game Awards nominees, 14-week rows", len(ga_l), 6)
+    expect("Game Awards nominees, GTA VI 14-week Twitch share", float(ga_l["Grand Theft Auto VI"]["twitch_share_of_six_pct"]), 83.9, 0.001)
+    expect("Game Awards nominees, GTA VI Kick channels", int(ga_l["Grand Theft Auto VI"]["kick_channels_main_game_on_any_day"]), 64275)
+    expect("Game Awards nominees, GTA VI biggest Twitch day", ga_l["Grand Theft Auto VI"]["twitch_biggest_day_utc"], "2026-11-18")
+    ga_i = {r["nominee"]: r for r in rows_of(OUT / "game-awards-2026-nominees-kick-twitch" / "best_independent_game_nominees.csv")}
+    expect("Game Awards nominees, indie rows", len(ga_i), 5)
+    expect("Game Awards nominees, Big Walk Kick hours", int(ga_i["Big Walk"]["kick_hours"]), 47224)
+    expect("Game Awards nominees, Mewgenics not in Twitch sample", ga_i["Mewgenics"]["twitch_top_streams_hours"], "")
 
     xp = rows_of(OUT / "x-engagement-benchmarks-2026-10" / "engagement_rate_percentiles.csv")
     if int(xp[0]["accounts"]) != 152187:

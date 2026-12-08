@@ -1,0 +1,159 @@
+{
+ "url": "https://playersells.com/learn/which-game-awards-2026-nominees-do-streamers-watch-kick-twitch-measured",
+ "retrieved_at": "2026-12-08T08:18:49Z",
+ "tables": [
+  {
+   "header": [
+    "Nominee",
+    "Kick watch time, Dec 1 to 7 (hours)",
+    "Kick rank",
+    "Twitch top streams, Dec 1 to 7 (hours)",
+    "Twitch rank"
+   ],
+   "rows": [
+    [
+     "Grand Theft Auto VI",
+     "13,304,504",
+     "1",
+     "13,055,188",
+     "1"
+    ],
+    [
+     "Phantom Blade Zero",
+     "158,364",
+     "2",
+     "255,120",
+     "3"
+    ],
+    [
+     "Resident Evil Requiem",
+     "57,629",
+     "3",
+     "159,041",
+     "4"
+    ],
+    [
+     "The Legend of Zelda: Ocarina of Time",
+     "14,917",
+     "4",
+     "865,515",
+     "2"
+    ],
+    [
+     "007 First Light",
+     "2,032",
+     "5",
+     "42,363",
+     "5"
+    ],
+    [
+     "Control Resonant",
+     "1,126",
+     "6",
+     "31,072",
+     "6"
+    ],
+    [
+     "GTA VI share of the six",
+     "98.3%",
+     "",
+     "90.6%",
+     ""
+    ]
+   ]
+  },
+  {
+   "header": [
+    "Nominee",
+    "Twitch top streams, Sep 1 to Dec 7 (million hours)",
+    "Share of the six",
+    "Biggest day on Twitch top streams",
+    "Kick channels that made it their main game on at least one day"
+   ],
+   "rows": [
+    [
+     "Grand Theft Auto VI",
+     "125.22",
+     "83.9%",
+     "Nov 18: 23,364,275 hours",
+     "64,275"
+    ],
+    [
+     "The Legend of Zelda: Ocarina of Time",
+     "12.95",
+     "8.7%",
+     "Nov 5: 1,293,791 hours",
+     "3,291"
+    ],
+    [
+     "Phantom Blade Zero",
+     "6.57",
+     "4.4%",
+     "Nov 2: 833,282 hours",
+     "3,599"
+    ],
+    [
+     "Control Resonant",
+     "1.94",
+     "1.3%",
+     "Sep 28: 298,889 hours",
+     "977"
+    ],
+    [
+     "Resident Evil Requiem",
+     "1.93",
+     "1.3%",
+     "Oct 14: 94,808 hours",
+     "2,257"
+    ],
+    [
+     "007 First Light",
+     "0.60",
+     "0.4%",
+     "Sep 27: 30,680 hours",
+     "1,139"
+    ]
+   ]
+  },
+  {
+   "header": [
+    "Best Independent Game nominee",
+    "Kick (hours)",
+    "Kick channels",
+    "Twitch top streams (hours)"
+   ],
+   "rows": [
+    [
+     "Big Walk",
+     "47,224",
+     "385",
+     "2,017,232"
+    ],
+    [
+     "Mewgenics",
+     "2,000",
+     "58",
+     "not in sample"
+    ],
+    [
+     "Cairn",
+     "390",
+     "57",
+     "not in sample"
+    ],
+    [
+     "Mina the Hollower",
+     "227",
+     "21",
+     "111,592"
+    ],
+    [
+     "Denshattack!",
+     "84",
+     "14",
+     "not in sample"
+    ]
+   ]
+  }
+ ]
+}
