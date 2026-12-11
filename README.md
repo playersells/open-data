@@ -25,6 +25,7 @@ Every number in this repository is also published on playersells.com, on the pag
 | [iraq-telegram-block-2026-channel-views](datasets/iraq-telegram-block-2026-channel-views) | Iraq's Telegram block of 16 Nov 2026: views per post and subscribers of 169 Iraqi channels against other Arabic-language channels | 12 Oct to 27 Nov 2026 |
 | [gta-vi-launch-kick-twitch-2026](datasets/gta-vi-launch-kick-twitch-2026) | The GTA VI launch on Kick and Twitch: GTA VI's share of Kick watch time day by day, what happened to GTA V, and how many GTA V streamers switched | 17 to 30 Nov 2026 |
 | [game-awards-2026-nominees-kick-twitch](datasets/game-awards-2026-nominees-kick-twitch) | The Game Awards 2026 nominees on Kick and Twitch: watch time of the six Game of the Year nominees in the week before the show and over 14 weeks, plus the Best Independent Game nominees | 1 Sep to 7 Dec 2026 |
+| [vevo-share-of-artist-youtube-channels-2026-12](datasets/vevo-share-of-artist-youtube-channels-2026-12) | How much of 126 artists' YouTube channel views sit on Vevo-hosted videos, by artist channel size, and the Vevo-hosted share of videos added by year | 1 Jan 2014 to 11 Dec 2026 |
 
 Browse the catalogue, with download links and a citation line for every dataset, at [playersells.com/open-data](https://playersells.com/open-data).
 

@@ -1,0 +1,5 @@
+artist_channel_size,artists,channel_views_billion,vevo_hosted_pct,own_uploads_pct,not_in_upload_list_pct,median_artist_vevo_share_pct
+5 billion views or more,16,241.5,69.4,7.1,23.5,70.8
+1 to 5 billion,26,59.1,64.4,12.7,22.9,72.0
+100 million to 1 billion,29,10.4,60.5,12.2,27.4,61.2
+Under 100 million,55,1.7,41.0,25.8,33.2,48.7

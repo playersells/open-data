@@ -70,6 +70,7 @@ PAGES = {
     "iraq-telegram-block-2026": "/learn/how-much-did-iraqs-telegram-block-cut-channel-views-measured",
     "gta-vi-launch-2026": "/learn/how-long-did-the-gta-vi-streaming-boom-last-kick-twitch-measured",
     "game-awards-2026-nominees": "/learn/which-game-awards-2026-nominees-do-streamers-watch-kick-twitch-measured",
+    "vevo-share-artist-channels-2026-12": "/learn/how-much-of-an-artists-youtube-channel-is-vevo-126-artists-measured",
 }
 X_INSIGHTS_JSON = "/insights/data.json"
 # Kaggle dataset ids are <owner>/<slug>; the owner is the Kaggle username or organisation.
@@ -986,6 +987,37 @@ def build_game_awards_nominees(d: Path) -> dict:
     return out
 
 
+def build_vevo_share(d: Path) -> dict:
+    """Share of 126 artists' YouTube channel views on Vevo-hosted videos, by channel size, and Vevo-hosted share of uploads by year (published 11 Dec 2026)."""
+    out = {}
+    k = "vevo-share-artist-channels-2026-12"
+
+    t = table_by_header(k, ['Artist channel size (lifetime views)', 'Artists', 'Channel views', 'On Vevo-hosted videos', "On the artist's own uploads", 'Not in the upload list', 'Median artist, Vevo share'])
+    rows = []
+    for r in t["rows"]:
+        views_bn = num(r[2].replace(" billion", ""))
+        vevo, own, rest = num(r[3]), num(r[4]), num(r[5])
+        assert abs(vevo + own + rest - 100) <= 0.15, r
+        rows.append([r[0], num(r[1]), views_bn, vevo, own, rest, num(r[6])])
+    out["vevo_share_by_artist_channel_size.csv"] = write_csv(
+        d / "vevo_share_by_artist_channel_size.csv",
+        ["artist_channel_size", "artists", "channel_views_billion", "vevo_hosted_pct", "own_uploads_pct",
+         "not_in_upload_list_pct", "median_artist_vevo_share_pct"], rows)
+
+    t = table_by_header(k, ['Year published', 'Videos added to the artist channels', 'Hosted on the Vevo channel', 'Uploaded by the artist channel', 'Vevo share', 'Artists with a Vevo-hosted upload'])
+    rows = []
+    for r in t["rows"]:
+        videos, vevo, own = num(r[1]), num(r[2]), num(r[3])
+        assert vevo + own <= videos, r
+        assert abs(100 * vevo / videos - num(r[4])) <= 0.06, r
+        rows.append([num(r[0]), videos, vevo, own, num(r[4]), num(r[5])])
+    out["vevo_share_of_uploads_by_year.csv"] = write_csv(
+        d / "vevo_share_of_uploads_by_year.csv",
+        ["year_published", "videos_added", "hosted_on_vevo_channel", "uploaded_by_artist_channel", "vevo_share_pct",
+         "artists_with_vevo_hosted_upload"], rows)
+    return out
+
+
 BUILDERS = {
     "social-follower-percentiles-2026-10": build_follower_percentiles,
     "kick-twitch-category-viewing-2026-09-26": build_kick_twitch_viewing,
@@ -1004,6 +1036,7 @@ BUILDERS = {
     "iraq-telegram-block-2026-channel-views": build_iraq_telegram_block,
     "gta-vi-launch-kick-twitch-2026": build_gta_vi_launch,
     "game-awards-2026-nominees-kick-twitch": build_game_awards_nominees,
+    "vevo-share-of-artist-youtube-channels-2026-12": build_vevo_share,
 }
 
 
@@ -1183,6 +1216,21 @@ def checks() -> list[str]:
     expect("Game Awards nominees, indie rows", len(ga_i), 5)
     expect("Game Awards nominees, Big Walk Kick hours", int(ga_i["Big Walk"]["kick_hours"]), 47224)
     expect("Game Awards nominees, Mewgenics not in Twitch sample", ga_i["Mewgenics"]["twitch_top_streams_hours"], "")
+
+    vs = {r["artist_channel_size"]: r for r in rows_of(OUT / "vevo-share-of-artist-youtube-channels-2026-12" / "vevo_share_by_artist_channel_size.csv")}
+    expect("Vevo share, size rows", len(vs), 4)
+    expect("Vevo share, artists in the four groups", sum(int(r["artists"]) for r in vs.values()), 126)
+    expect("Vevo share, 5 billion+ channel views", float(vs["5 billion views or more"]["channel_views_billion"]), 241.5, 0.001)
+    expect("Vevo share, 5 billion+ Vevo-hosted share", float(vs["5 billion views or more"]["vevo_hosted_pct"]), 69.4, 0.001)
+    expect("Vevo share, under 100 million own uploads share", float(vs["Under 100 million"]["own_uploads_pct"]), 25.8, 0.001)
+    expect("Vevo share, 1 to 5 billion median artist", float(vs["1 to 5 billion"]["median_artist_vevo_share_pct"]), 72.0, 0.001)
+    vy = {int(r["year_published"]): r for r in rows_of(OUT / "vevo-share-of-artist-youtube-channels-2026-12" / "vevo_share_of_uploads_by_year.csv")}
+    expect("Vevo share, year rows", len(vy), 10)
+    expect("Vevo share, 2017 peak share", float(vy[2017]["vevo_share_pct"]), 63.9, 0.001)
+    expect("Vevo share, 2017 artists with a Vevo-hosted upload", int(vy[2017]["artists_with_vevo_hosted_upload"]), 119)
+    expect("Vevo share, 2019 Vevo-hosted videos", int(vy[2019]["hosted_on_vevo_channel"]), 760)
+    expect("Vevo share, 2026 videos added", int(vy[2026]["videos_added"]), 4113)
+    expect("Vevo share, 2026 Vevo share", float(vy[2026]["vevo_share_pct"]), 9.6, 0.001)
 
     xp = rows_of(OUT / "x-engagement-benchmarks-2026-10" / "engagement_rate_percentiles.csv")
     if int(xp[0]["accounts"]) != 152187:

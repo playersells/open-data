@@ -503,5 +503,31 @@
    "title": "Game Awards 2026 nominees on Kick and Twitch: watch time of the six Game of the Year and five indie nominees",
    "url": "https://playersells.com/learn/which-game-awards-2026-nominees-do-streamers-watch-kick-twitch-measured"
   }
+ },
+ {
+  "slug": "vevo-share-of-artist-youtube-channels-2026-12",
+  "title": "Vevo share of artist YouTube channels: how much of 126 artists' channel views sit on Vevo-hosted videos (December 2026)",
+  "summary": "Vevo announced its closure on 8 December 2026. This dataset has how much of the lifetime views of 126 artists' official YouTube channels is on videos hosted by the artist's Vevo channel, by the size of the artist channel, and how the share of videos added to those channels that were hosted on a Vevo channel changed by year of publication. Across the 126 artists, Vevo-hosted videos hold 68.0% of the artist channels' views and the artists' own uploads 8.4%. The Vevo share of videos added fell from 59.8% in 2019 to 9.6% in 2026. Counters and upload lists were read from YouTube's public API on 11 December 2026.",
+  "measured": "Public YouTube view counters and upload lists read on 11 December 2026; videos published 1 January 2014 to 11 December 2026",
+  "temporal_coverage": "2014-01-01/2026-12-11",
+  "keywords": [
+   "Vevo",
+   "YouTube",
+   "music videos",
+   "official artist channel",
+   "view counts",
+   "music industry"
+  ],
+  "files": {
+   "vevo_share_by_artist_channel_size.csv": 4,
+   "vevo_share_of_uploads_by_year.csv": 10
+  },
+  "published_at": [
+   "https://playersells.com/learn/how-much-of-an-artists-youtube-channel-is-vevo-126-artists-measured"
+  ],
+  "cite": {
+   "title": "Vevo share of artist YouTube channels: how much of 126 artists' channel views sit on Vevo-hosted videos (December 2026)",
+   "url": "https://playersells.com/learn/how-much-of-an-artists-youtube-channel-is-vevo-126-artists-measured"
+  }
  }
 ]

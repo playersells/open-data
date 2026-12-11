@@ -1,0 +1,147 @@
+{
+ "url": "https://playersells.com/learn/how-much-of-an-artists-youtube-channel-is-vevo-126-artists-measured",
+ "retrieved_at": "2026-12-11T09:04:52Z",
+ "tables": [
+  {
+   "header": [
+    "Artist channel size (lifetime views)",
+    "Artists",
+    "Channel views",
+    "On Vevo-hosted videos",
+    "On the artist's own uploads",
+    "Not in the upload list",
+    "Median artist, Vevo share"
+   ],
+   "rows": [
+    [
+     "5 billion views or more",
+     "16",
+     "241.5 billion",
+     "69.4%",
+     "7.1%",
+     "23.5%",
+     "70.8%"
+    ],
+    [
+     "1 to 5 billion",
+     "26",
+     "59.1 billion",
+     "64.4%",
+     "12.7%",
+     "22.9%",
+     "72.0%"
+    ],
+    [
+     "100 million to 1 billion",
+     "29",
+     "10.4 billion",
+     "60.5%",
+     "12.2%",
+     "27.4%",
+     "61.2%"
+    ],
+    [
+     "Under 100 million",
+     "55",
+     "1.7 billion",
+     "41.0%",
+     "25.8%",
+     "33.2%",
+     "48.7%"
+    ]
+   ]
+  },
+  {
+   "header": [
+    "Year published",
+    "Videos added to the artist channels",
+    "Hosted on the Vevo channel",
+    "Uploaded by the artist channel",
+    "Vevo share",
+    "Artists with a Vevo-hosted upload"
+   ],
+   "rows": [
+    [
+     "2014",
+     "1,257",
+     "622",
+     "630",
+     "49.5%",
+     "85"
+    ],
+    [
+     "2017",
+     "1,096",
+     "700",
+     "389",
+     "63.9%",
+     "119"
+    ],
+    [
+     "2019",
+     "1,270",
+     "760",
+     "510",
+     "59.8%",
+     "71"
+    ],
+    [
+     "2020",
+     "1,730",
+     "772",
+     "956",
+     "44.6%",
+     "61"
+    ],
+    [
+     "2021",
+     "1,442",
+     "627",
+     "815",
+     "43.5%",
+     "54"
+    ],
+    [
+     "2022",
+     "1,276",
+     "506",
+     "770",
+     "39.7%",
+     "53"
+    ],
+    [
+     "2023",
+     "2,060",
+     "278",
+     "1,782",
+     "13.5%",
+     "45"
+    ],
+    [
+     "2024",
+     "3,107",
+     "510",
+     "2,597",
+     "16.4%",
+     "48"
+    ],
+    [
+     "2025",
+     "3,472",
+     "477",
+     "2,995",
+     "13.7%",
+     "42"
+    ],
+    [
+     "2026",
+     "4,113",
+     "393",
+     "3,720",
+     "9.6%",
+     "34"
+    ]
+   ]
+  }
+ ]
+}
