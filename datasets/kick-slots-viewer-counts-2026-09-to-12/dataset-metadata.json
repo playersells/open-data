@@ -1,0 +1,174 @@
+{
+ "title": "Kick Slots Viewer Counts 2026",
+ "subtitle": "Slots watch time, hours streamed and channels by viewer band on Kick, 2 September to 10 December 2026",
+ "id": "playersells/kick-slots-viewer-counts-2026-09-to-12",
+ "licenses": [
+  {
+   "name": "CC-BY-4.0"
+  }
+ ],
+ "keywords": [
+  "Kick",
+  "slots",
+  "gambling streams",
+  "viewer counts",
+  "live streaming",
+  "watch time",
+  "Stake.us"
+ ],
+ "description": "Slots took 12.4% of Kick watch time on September 2 to 21, 2026 and 4.8% on October 11 to December 10, a fall of 64.5% in slots watch time, while slots hours streamed fell 12.4%, in line with the 11.0% fall across the rest of Kick. This dataset has slots watch time, its share of Kick watch time, hours streamed and viewers per stream by period and by week, the four days (September 16, September 22, September 28 and October 11) on which hundreds of slots channels lost half or more of their displayed viewers, and how many channels a day sat in each average viewer band before and after. The viewer counts are the ones Kick displays, read from its public live directory every 15 minutes.\n\nSource: PlayerSells runs a sampler that reads Kick's public live directory every 15 minutes: every live channel, its category and the viewer count Kick displays. From those readings it keeps one record per channel per UTC day with minutes live, average viewers, watch hours and the category the channel spent most of that day in. The daily records used here run from 2 September to 10 December 2026. 1 September, the first day of the record, is partial and left out.\n\nSlots: a channel-day counts as Slots when Slots was the channel's main category that day. Watch hours are average viewers multiplied by time live. Hours streamed are counted from the readings in which a channel was live. Viewers per stream is watch hours divided by hours streamed. Other categories are everything else on Kick.\n\nPeriods: the comparison periods are 2 to 21 September, before the second drop, and 11 October to 10 December, after the last drop and before the Stake.us registration cut-off. The periods in slots_by_period.csv are chosen around the four days on which the counts fell.\n\nDrop days (slots_drop_days.csv): for each day, the channels that streamed Slots both that day and the day before, with at least 100 average viewers on the day before, and the share of them whose average viewers were half or less of the day before.\n\nCheck: the daily records were compared with the raw 15-minute readings for 8 to 10 December. The records hold 88.7% of the Slots watch hours in the raw readings, because a channel that streams Slots for a minor part of its day is counted under its main category. Aggregates only; the files hold totals, shares and channel counts and no channel is named.\n\nLimitations:\n- These are the viewer counts Kick displays. PlayerSells cannot tell a real viewer from an artificial one, so the cause of the drops is an inference from their shape and not an observation, and no channel is labelled.\n- The records begin on 1 September 2026, so September cannot be compared with August. A monthly figure from Streams Charts suggests September was itself unusually high.\n- The periods are chosen around the drops found, so the size of the fall depends on the starting point: 70.8% from the six peak days (10 to 15 September), 64.5% from 2 to 21 September and 59.3% from the first eight days of September.\n- Main-category attribution undercounts Slots watch time by about a tenth (11.3% on 8 to 10 December). Hours streamed are built from 15-minute readings and are an approximation.\n- Language is the channel's language setting and not the streamer's country.\n- PlayerSells collects these numbers with its own crawlers. They describe what those crawlers read, not a census of any platform.\n- Counts shown by the platforms (followers, subscribers, views, viewers) are taken as displayed. PlayerSells cannot separate real people from bots, embedded players or inflated counts.\n\nPublished at https://playersells.com/learn/kick-slots-viewer-counts-fell-in-four-steps-while-streams-stayed-live\n\nSource: PlayerSells (https://playersells.com). License CC BY 4.0.",
+ "resources": [
+  {
+   "path": "slots_by_period.csv",
+   "description": "Daily averages for Slots on Kick in five periods from 2 September to 10 December 2026: watch hours, share of all Kick watch time, hours streamed and viewers per stream, with the same viewers per stream figure for every other category.",
+   "schema": {
+    "fields": [
+     {
+      "name": "period",
+      "type": "string",
+      "description": "Period label as published, for example September 2 to 9 (UTC days, both ends included)"
+     },
+     {
+      "name": "period_from",
+      "type": "datetime",
+      "description": "First day of the period, ISO date (2026)"
+     },
+     {
+      "name": "period_to",
+      "type": "datetime",
+      "description": "Last day of the period, ISO date (2026)"
+     },
+     {
+      "name": "slots_watch_hours_per_day_million",
+      "type": "number",
+      "description": "Watch hours of Slots channel-days per day, millions (average viewers multiplied by time live)"
+     },
+     {
+      "name": "share_of_kick_watch_time_pct",
+      "type": "number",
+      "description": "Slots watch hours as a share of all Kick watch hours, percent"
+     },
+     {
+      "name": "slots_hours_streamed_per_day",
+      "type": "integer",
+      "description": "Hours that Slots channels were live per day, counted from the 15-minute readings"
+     },
+     {
+      "name": "viewers_per_slots_stream",
+      "type": "integer",
+      "description": "Slots watch hours divided by Slots hours streamed, average viewers per hour live"
+     },
+     {
+      "name": "viewers_per_stream_other_categories_per_hour",
+      "type": "integer",
+      "description": "The same figure for all other Kick categories combined"
+     }
+    ]
+   }
+  },
+  {
+   "path": "slots_drop_days.csv",
+   "description": "The four days on which the viewer counts of slots channels fell: how many channels were compared, what share lost half or more of their average viewers from the day before, and the median change.",
+   "schema": {
+    "fields": [
+     {
+      "name": "day",
+      "type": "datetime",
+      "description": "The UTC day on which the counts fell, ISO date (2026)"
+     },
+     {
+      "name": "channels_compared",
+      "type": "integer",
+      "description": "Kick channels that streamed Slots on both that day and the day before, with at least 100 average viewers on the day before"
+     },
+     {
+      "name": "lost_half_or_more_pct",
+      "type": "number",
+      "description": "Share of those channels whose average viewers were half or less of the day before, percent. On a normal day the figure is 6.7% (median across 99 pairs of consecutive days)"
+     },
+     {
+      "name": "median_change_pct",
+      "type": "number",
+      "description": "Median change in average viewers from the day before, percent; negative means lower"
+     }
+    ]
+   }
+  },
+  {
+   "path": "channels_by_viewer_band.csv",
+   "description": "Channels live on Kick per day by the average viewer count of that day, for Slots and for all other categories, before the drops (2 to 21 September) and after them (11 October to 10 December).",
+   "schema": {
+    "fields": [
+     {
+      "name": "average_viewers_band",
+      "type": "string",
+      "description": "Band of the channel's average viewers that day: 1,000 or more, 100 to 999, 10 to 99, under 10"
+     },
+     {
+      "name": "slots_channels_per_day_sep_2_to_21",
+      "type": "integer",
+      "description": "Slots channels a day in the band, 2 to 21 September 2026"
+     },
+     {
+      "name": "slots_channels_per_day_oct_11_to_dec_10",
+      "type": "integer",
+      "description": "Slots channels a day in the band, 11 October to 10 December 2026"
+     },
+     {
+      "name": "other_channels_per_day_sep_2_to_21",
+      "type": "integer",
+      "description": "Channels a day in the band in all other Kick categories combined, 2 to 21 September 2026"
+     },
+     {
+      "name": "other_channels_per_day_oct_11_to_dec_10",
+      "type": "integer",
+      "description": "Channels a day in the band in all other Kick categories combined, 11 October to 10 December 2026"
+     }
+    ]
+   }
+  },
+  {
+   "path": "slots_share_by_week.csv",
+   "description": "Slots watch hours, its share of Kick watch time and viewers per stream for each of 14 weeks from 2 September to 7 December 2026.",
+   "schema": {
+    "fields": [
+     {
+      "name": "week",
+      "type": "string",
+      "description": "Week label as published, for example September 2 to 7. Weeks run Tuesday to Monday (UTC); the first row has six days because September 1, a partial day, is left out"
+     },
+     {
+      "name": "week_from",
+      "type": "datetime",
+      "description": "First day of the week, ISO date (2026)"
+     },
+     {
+      "name": "week_to",
+      "type": "datetime",
+      "description": "Last day of the week, ISO date (2026)"
+     },
+     {
+      "name": "slots_watch_hours_million",
+      "type": "number",
+      "description": "Watch hours of Slots channel-days in the week, millions"
+     },
+     {
+      "name": "share_of_kick_watch_time_pct",
+      "type": "number",
+      "description": "Slots watch hours as a share of all Kick watch hours in the week, percent"
+     },
+     {
+      "name": "viewers_per_slots_stream",
+      "type": "integer",
+      "description": "Slots watch hours divided by Slots hours streamed, average viewers per hour live"
+     },
+     {
+      "name": "viewers_per_stream_other_categories_per_hour",
+      "type": "integer",
+      "description": "The same figure for all other Kick categories combined"
+     }
+    ]
+   }
+  }
+ ]
+}

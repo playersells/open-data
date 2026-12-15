@@ -71,6 +71,7 @@ PAGES = {
     "gta-vi-launch-2026": "/learn/how-long-did-the-gta-vi-streaming-boom-last-kick-twitch-measured",
     "game-awards-2026-nominees": "/learn/which-game-awards-2026-nominees-do-streamers-watch-kick-twitch-measured",
     "vevo-share-artist-channels-2026-12": "/learn/how-much-of-an-artists-youtube-channel-is-vevo-126-artists-measured",
+    "kick-slots-viewer-counts-2026-09-to-12": "/learn/kick-slots-viewer-counts-fell-in-four-steps-while-streams-stayed-live",
 }
 X_INSIGHTS_JSON = "/insights/data.json"
 # Kaggle dataset ids are <owner>/<slug>; the owner is the Kaggle username or organisation.
@@ -1018,6 +1019,96 @@ def build_vevo_share(d: Path) -> dict:
     return out
 
 
+_MONTHS = {m: i for i, m in enumerate(
+    ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November",
+     "December"], 1)}
+
+
+def date_span(text: str, year: int = 2026) -> tuple[str, str]:
+    """'September 2 to 9' -> ('2026-09-02', '2026-09-09'); 'September 22 to October 10' -> ('2026-09-22', '2026-10-10')."""
+    lo, hi = text.split(" to ")
+    m1, d1 = lo.split()
+    parts = hi.split()
+    m2, d2 = (m1, parts[0]) if len(parts) == 1 else (parts[0], parts[1])
+    a = dt.date(year, _MONTHS[m1], int(d1))
+    z = dt.date(year, _MONTHS[m2], int(d2))
+    assert a <= z, text
+    return a.isoformat(), z.isoformat()
+
+
+def build_kick_slots(d: Path) -> dict:
+    """Kick slots watch time, hours streamed and viewer counts, 2 Sep to 10 Dec 2026 (published 15 Dec 2026)."""
+    out = {}
+    k = "kick-slots-viewer-counts-2026-09-to-12"
+
+    t = table_by_header(k, ['Period', 'Slots watch hours per day', 'Share of Kick watch time', 'Slots hours streamed per day', 'Viewers per slots stream', 'Viewers per stream, other categories'])
+    assert len(t["rows"]) == 5
+    rows, prev_to = [], None
+    for r in t["rows"]:
+        lo, hi = date_span(r[0])
+        if prev_to is not None:
+            assert dt.date.fromisoformat(lo) == dt.date.fromisoformat(prev_to) + dt.timedelta(days=1), r
+        prev_to = hi
+        wh = num(r[1].replace(" million", ""))
+        share = num(r[2])
+        assert 0 < share < 100 and wh > 0, r
+        rows.append([r[0], lo, hi, wh, share, num(r[3]), num(r[4]), num(r[5])])
+    assert rows[0][1] == "2026-09-02" and rows[-1][2] == "2026-12-10"
+    out["slots_by_period.csv"] = write_csv(
+        d / "slots_by_period.csv",
+        ["period", "period_from", "period_to", "slots_watch_hours_per_day_million", "share_of_kick_watch_time_pct",
+         "slots_hours_streamed_per_day", "viewers_per_slots_stream", "viewers_per_stream_other_categories_per_hour"],
+        rows)
+
+    t = table_by_header(k, ['Day', 'Channels compared', 'Lost half or more of their viewers in one day', 'Median change in average viewers'])
+    assert len(t["rows"]) == 4
+    rows = []
+    for r in t["rows"]:
+        month, day = r[0].split()
+        iso = dt.date(2026, _MONTHS[month], int(day)).isoformat()
+        compared, lost = num(r[1]), num(r[2])
+        mm = re.fullmatch(r"([\d.]+)% (lower|higher)", r[3])
+        assert mm, r
+        change = -num(mm.group(1)) if mm.group(2) == "lower" else num(mm.group(1))
+        assert compared > 0 and 0 < lost < 100 and -100 < change < 100, r
+        rows.append([iso, compared, lost, change])
+    assert [r[0] for r in rows] == sorted(r[0] for r in rows)
+    out["slots_drop_days.csv"] = write_csv(
+        d / "slots_drop_days.csv",
+        ["day", "channels_compared", "lost_half_or_more_pct", "median_change_pct"], rows)
+
+    t = table_by_header(k, ['Average viewers that day', 'Slots channels per day, September 2 to 21', 'Slots channels per day, October 11 to December 10', 'Other categories, September 2 to 21', 'Other categories, October 11 to December 10'])
+    assert len(t["rows"]) == 4
+    rows = [[r[0]] + [num(c) for c in r[1:]] for r in t["rows"]]
+    assert all(isinstance(v, int) and v > 0 for r in rows for v in r[1:]), rows
+    # the published totals are 2,367 and 2,273 slots channels a day; bands are rounded one by one
+    assert abs(sum(r[1] for r in rows) - 2367) <= 2 and abs(sum(r[2] for r in rows) - 2273) <= 2, rows
+    out["channels_by_viewer_band.csv"] = write_csv(
+        d / "channels_by_viewer_band.csv",
+        ["average_viewers_band", "slots_channels_per_day_sep_2_to_21", "slots_channels_per_day_oct_11_to_dec_10",
+         "other_channels_per_day_sep_2_to_21", "other_channels_per_day_oct_11_to_dec_10"], rows)
+
+    t = table_by_header(k, ['Week', 'Slots watch hours', 'Share of Kick watch time', 'Viewers per slots stream', 'Viewers per stream, other categories'])
+    assert len(t["rows"]) == 14
+    rows, prev_to = [], None
+    for r in t["rows"]:
+        lo, hi = date_span(r[0])
+        span = (dt.date.fromisoformat(hi) - dt.date.fromisoformat(lo)).days + 1
+        assert span == (6 if prev_to is None else 7), r
+        if prev_to is not None:
+            assert dt.date.fromisoformat(lo) == dt.date.fromisoformat(prev_to) + dt.timedelta(days=1), r
+        prev_to = hi
+        share = num(r[2])
+        assert 0 < share < 100, r
+        rows.append([r[0], lo, hi, num(r[1].replace(" million", "")), share, num(r[3]), num(r[4])])
+    assert rows[0][1] == "2026-09-02" and rows[-1][2] == "2026-12-07"
+    out["slots_share_by_week.csv"] = write_csv(
+        d / "slots_share_by_week.csv",
+        ["week", "week_from", "week_to", "slots_watch_hours_million", "share_of_kick_watch_time_pct",
+         "viewers_per_slots_stream", "viewers_per_stream_other_categories_per_hour"], rows)
+    return out
+
+
 BUILDERS = {
     "social-follower-percentiles-2026-10": build_follower_percentiles,
     "kick-twitch-category-viewing-2026-09-26": build_kick_twitch_viewing,
@@ -1037,6 +1128,7 @@ BUILDERS = {
     "gta-vi-launch-kick-twitch-2026": build_gta_vi_launch,
     "game-awards-2026-nominees-kick-twitch": build_game_awards_nominees,
     "vevo-share-of-artist-youtube-channels-2026-12": build_vevo_share,
+    "kick-slots-viewer-counts-2026-09-to-12": build_kick_slots,
 }
 
 
@@ -1231,6 +1323,32 @@ def checks() -> list[str]:
     expect("Vevo share, 2019 Vevo-hosted videos", int(vy[2019]["hosted_on_vevo_channel"]), 760)
     expect("Vevo share, 2026 videos added", int(vy[2026]["videos_added"]), 4113)
     expect("Vevo share, 2026 Vevo share", float(vy[2026]["vevo_share_pct"]), 9.6, 0.001)
+
+    sp = rows_of(OUT / "kick-slots-viewer-counts-2026-09-to-12" / "slots_by_period.csv")
+    expect("Kick slots, period rows", len(sp), 5)
+    expect("Kick slots, share Sep 10 to 15", float(sp[1]["share_of_kick_watch_time_pct"]), 14.9, 0.001)
+    expect("Kick slots, share Oct 11 to Dec 10", float(sp[4]["share_of_kick_watch_time_pct"]), 4.8, 0.001)
+    expect("Kick slots, watch hours a day Oct 11 to Dec 10", float(sp[4]["slots_watch_hours_per_day_million"]), 0.94, 0.001)
+    expect("Kick slots, viewers per slots stream Oct 11 to Dec 10", int(sp[4]["viewers_per_slots_stream"]), 229)
+    # Sep 2 to 21 is 8 + 6 + 6 days: published 2.66 million hours a day
+    sep = (8 * float(sp[0]["slots_watch_hours_per_day_million"]) + 6 * float(sp[1]["slots_watch_hours_per_day_million"])
+           + 6 * float(sp[2]["slots_watch_hours_per_day_million"])) / 20
+    expect("Kick slots, Sep 2 to 21 watch hours a day (weighted)", round(sep, 2), 2.66, 0.011)
+    sd = {r["day"]: r for r in rows_of(OUT / "kick-slots-viewer-counts-2026-09-to-12" / "slots_drop_days.csv")}
+    expect("Kick slots, drop day rows", len(sd), 4)
+    expect("Kick slots, Sep 28 lost half or more", float(sd["2026-09-28"]["lost_half_or_more_pct"]), 49.6, 0.001)
+    expect("Kick slots, Oct 11 median change", float(sd["2026-10-11"]["median_change_pct"]), -35.7, 0.001)
+    expect("Kick slots, Sep 16 channels compared", int(sd["2026-09-16"]["channels_compared"]), 1431)
+    sb = {r["average_viewers_band"]: r for r in rows_of(OUT / "kick-slots-viewer-counts-2026-09-to-12" / "channels_by_viewer_band.csv")}
+    expect("Kick slots, band rows", len(sb), 4)
+    expect("Kick slots, 1,000+ channels before", int(sb["1,000 or more"]["slots_channels_per_day_sep_2_to_21"]), 334)
+    expect("Kick slots, 1,000+ channels after", int(sb["1,000 or more"]["slots_channels_per_day_oct_11_to_dec_10"]), 81)
+    expect("Kick slots, other categories 1,000+ after", int(sb["1,000 or more"]["other_channels_per_day_oct_11_to_dec_10"]), 524)
+    sw = rows_of(OUT / "kick-slots-viewer-counts-2026-09-to-12" / "slots_share_by_week.csv")
+    expect("Kick slots, week rows", len(sw), 14)
+    expect("Kick slots, highest week share", max(float(r["share_of_kick_watch_time_pct"]) for r in sw), 13.8, 0.001)
+    expect("Kick slots, lowest week share", min(float(r["share_of_kick_watch_time_pct"]) for r in sw), 3.2, 0.001)
+    expect("Kick slots, last week watch hours", float(sw[-1]["slots_watch_hours_million"]), 9.99, 0.001)
 
     xp = rows_of(OUT / "x-engagement-benchmarks-2026-10" / "engagement_rate_percentiles.csv")
     if int(xp[0]["accounts"]) != 152187:

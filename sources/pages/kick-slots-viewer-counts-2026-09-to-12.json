@@ -1,0 +1,240 @@
+{
+ "url": "https://playersells.com/learn/kick-slots-viewer-counts-fell-in-four-steps-while-streams-stayed-live",
+ "retrieved_at": "2026-12-15T08:28:17Z",
+ "tables": [
+  {
+   "header": [
+    "Period",
+    "Slots watch hours per day",
+    "Share of Kick watch time",
+    "Slots hours streamed per day",
+    "Viewers per slots stream",
+    "Viewers per stream, other categories"
+   ],
+   "rows": [
+    [
+     "September 2 to 9",
+     "2.32 million",
+     "10.6%",
+     "4,992",
+     "464",
+     "102"
+    ],
+    [
+     "September 10 to 15",
+     "3.24 million",
+     "14.9%",
+     "4,594",
+     "705",
+     "104"
+    ],
+    [
+     "September 16 to 21",
+     "2.53 million",
+     "12.2%",
+     "4,441",
+     "569",
+     "107"
+    ],
+    [
+     "September 22 to October 10",
+     "1.23 million",
+     "6.7%",
+     "4,220",
+     "292",
+     "106"
+    ],
+    [
+     "October 11 to December 10",
+     "0.94 million",
+     "4.8%",
+     "4,121",
+     "229",
+     "117"
+    ]
+   ]
+  },
+  {
+   "header": [
+    "Day",
+    "Channels compared",
+    "Lost half or more of their viewers in one day",
+    "Median change in average viewers"
+   ],
+   "rows": [
+    [
+     "September 16",
+     "1,431",
+     "35.8%",
+     "27.4% lower"
+    ],
+    [
+     "September 22",
+     "1,392",
+     "39.0%",
+     "38.8% lower"
+    ],
+    [
+     "September 28",
+     "910",
+     "49.6%",
+     "49.6% lower"
+    ],
+    [
+     "October 11",
+     "653",
+     "42.6%",
+     "35.7% lower"
+    ]
+   ]
+  },
+  {
+   "header": [
+    "Average viewers that day",
+    "Slots channels per day, September 2 to 21",
+    "Slots channels per day, October 11 to December 10",
+    "Other categories, September 2 to 21",
+    "Other categories, October 11 to December 10"
+   ],
+   "rows": [
+    [
+     "1,000 or more",
+     "334",
+     "81",
+     "506",
+     "524"
+    ],
+    [
+     "100 to 999",
+     "1,522",
+     "701",
+     "3,448",
+     "2,923"
+    ],
+    [
+     "10 to 99",
+     "267",
+     "1,137",
+     "7,968",
+     "9,001"
+    ],
+    [
+     "Under 10",
+     "243",
+     "355",
+     "53,940",
+     "58,989"
+    ]
+   ]
+  },
+  {
+   "header": [
+    "Week",
+    "Slots watch hours",
+    "Share of Kick watch time",
+    "Viewers per slots stream",
+    "Viewers per stream, other categories"
+   ],
+   "rows": [
+    [
+     "September 2 to 7",
+     "13.66 million",
+     "10.3%",
+     "458",
+     "101"
+    ],
+    [
+     "September 8 to 14",
+     "20.96 million",
+     "13.8%",
+     "633",
+     "104"
+    ],
+    [
+     "September 15 to 21",
+     "18.51 million",
+     "12.8%",
+     "594",
+     "107"
+    ],
+    [
+     "September 22 to 28",
+     "9.52 million",
+     "7.2%",
+     "317",
+     "106"
+    ],
+    [
+     "September 29 to October 5",
+     "8.19 million",
+     "6.3%",
+     "282",
+     "107"
+    ],
+    [
+     "October 6 to 12",
+     "7.04 million",
+     "5.7%",
+     "243",
+     "105"
+    ],
+    [
+     "October 13 to 19",
+     "5.80 million",
+     "4.5%",
+     "204",
+     "112"
+    ],
+    [
+     "October 20 to 26",
+     "6.19 million",
+     "5.1%",
+     "198",
+     "103"
+    ],
+    [
+     "October 27 to November 2",
+     "5.63 million",
+     "4.7%",
+     "191",
+     "103"
+    ],
+    [
+     "November 3 to 9",
+     "6.55 million",
+     "5.1%",
+     "228",
+     "111"
+    ],
+    [
+     "November 10 to 16",
+     "6.41 million",
+     "4.5%",
+     "228",
+     "123"
+    ],
+    [
+     "November 17 to 23",
+     "5.50 million",
+     "3.2%",
+     "205",
+     "142"
+    ],
+    [
+     "November 24 to 30",
+     "6.23 million",
+     "4.5%",
+     "223",
+     "117"
+    ],
+    [
+     "December 1 to 7",
+     "9.99 million",
+     "6.6%",
+     "337",
+     "122"
+    ]
+   ]
+  }
+ ]
+}

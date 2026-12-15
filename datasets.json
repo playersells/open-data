@@ -529,5 +529,34 @@
    "title": "Vevo share of artist YouTube channels: how much of 126 artists' channel views sit on Vevo-hosted videos (December 2026)",
    "url": "https://playersells.com/learn/how-much-of-an-artists-youtube-channel-is-vevo-126-artists-measured"
   }
+ },
+ {
+  "slug": "kick-slots-viewer-counts-2026-09-to-12",
+  "title": "Kick slots viewer counts, September to December 2026: watch time, hours streamed and the four days the counts fell",
+  "summary": "Slots took 12.4% of Kick watch time on September 2 to 21, 2026 and 4.8% on October 11 to December 10, a fall of 64.5% in slots watch time, while slots hours streamed fell 12.4%, in line with the 11.0% fall across the rest of Kick. This dataset has slots watch time, its share of Kick watch time, hours streamed and viewers per stream by period and by week, the four days (September 16, September 22, September 28 and October 11) on which hundreds of slots channels lost half or more of their displayed viewers, and how many channels a day sat in each average viewer band before and after. The viewer counts are the ones Kick displays, read from its public live directory every 15 minutes.",
+  "measured": "Kick's public live directory read every 15 minutes, one record per channel per UTC day, 2 September to 10 December 2026",
+  "temporal_coverage": "2026-09-02/2026-12-10",
+  "keywords": [
+   "Kick",
+   "slots",
+   "gambling streams",
+   "viewer counts",
+   "live streaming",
+   "watch time",
+   "Stake.us"
+  ],
+  "files": {
+   "slots_by_period.csv": 5,
+   "slots_drop_days.csv": 4,
+   "channels_by_viewer_band.csv": 4,
+   "slots_share_by_week.csv": 14
+  },
+  "published_at": [
+   "https://playersells.com/learn/kick-slots-viewer-counts-fell-in-four-steps-while-streams-stayed-live"
+  ],
+  "cite": {
+   "title": "Kick slots viewer counts, September to December 2026: watch time, hours streamed and the four days the counts fell",
+   "url": "https://playersells.com/learn/kick-slots-viewer-counts-fell-in-four-steps-while-streams-stayed-live"
+  }
  }
 ]
