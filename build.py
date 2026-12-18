@@ -72,6 +72,7 @@ PAGES = {
     "game-awards-2026-nominees": "/learn/which-game-awards-2026-nominees-do-streamers-watch-kick-twitch-measured",
     "vevo-share-artist-channels-2026-12": "/learn/how-much-of-an-artists-youtube-channel-is-vevo-126-artists-measured",
     "kick-slots-viewer-counts-2026-09-to-12": "/learn/kick-slots-viewer-counts-fell-in-four-steps-while-streams-stayed-live",
+    "iraq-telegram-block-2026-one-month": "/learn/iraq-telegram-block-one-month-later-channel-views-measured",
 }
 X_INSIGHTS_JSON = "/insights/data.json"
 # Kaggle dataset ids are <owner>/<slug>; the owner is the Kaggle username or organisation.
@@ -1109,6 +1110,74 @@ def build_kick_slots(d: Path) -> dict:
     return out
 
 
+def build_iraq_telegram_one_month(d: Path) -> dict:
+    """Views per post and subscribers of Iraqi Telegram channels a month into the block, 17 Nov to 17 Dec 2026 (published 18 Dec 2026)."""
+    out = {}
+    k = "iraq-telegram-block-2026-one-month"
+
+    t = table_by_header(k, ['Group', 'Days 1 to 10 (Nov 17 to 26)', 'Days 11 to 20 (Nov 27 to Dec 6)', 'Days 21 to 30 (Dec 7 to 16)', 'Lost more than 20%, days 21 to 30', 'Channels, days 21 to 30'])
+    assert len(t["rows"]) == 4
+    rows = []
+    for r in t["rows"]:
+        d1, d2, d3, lost, n = num(r[1]), num(r[2]), num(r[3]), num(r[4]), num(r[5])
+        assert all(-100 < v < 100 for v in (d1, d2, d3)) and 0 < lost < 100 and isinstance(n, int) and n > 0, r
+        rows.append([r[0], d1, d2, d3, lost, n])
+    out["window_comparison.csv"] = write_csv(
+        d / "window_comparison.csv",
+        ["group", "median_change_days_1_to_10_pct", "median_change_days_11_to_20_pct", "median_change_days_21_to_30_pct",
+         "share_lost_more_than_20_pct_days_21_to_30", "channels_days_21_to_30"], rows)
+
+    t = table_by_header(k, ['Week of the block', 'Days', 'Iraqi channels (average daily index)', 'Comparison channels (average daily index)'])
+    assert len(t["rows"]) == 6
+    rows, prev_to = [], None
+    for r in t["rows"]:
+        if ": " in r[0]:
+            lo, hi = date_span(r[0].split(": ", 1)[1])
+        else:
+            mm = re.fullmatch(r"(\w+) (\d+) \(day after the extension\)", r[0])
+            assert mm, r
+            lo = hi = dt.date(2026, _MONTHS[mm.group(1)], int(mm.group(2))).isoformat()
+        days = num(r[1])
+        assert (dt.date.fromisoformat(hi) - dt.date.fromisoformat(lo)).days + 1 == days, r
+        if prev_to is not None:
+            assert dt.date.fromisoformat(lo) == dt.date.fromisoformat(prev_to) + dt.timedelta(days=1), r
+        prev_to = hi
+        iq, cmp_ = num(r[2]), num(r[3])
+        assert 50 < iq < 120 and 50 < cmp_ < 120, r
+        rows.append([r[0], lo, hi, days, iq, cmp_])
+    assert rows[0][1] == "2026-11-17" and rows[-1][2] == "2026-12-17" and sum(r[3] for r in rows) == 31
+    out["weekly_index.csv"] = write_csv(
+        d / "weekly_index.csv",
+        ["week_of_the_block", "week_from", "week_to", "days", "iraqi_channels_average_daily_index",
+         "comparison_channels_average_daily_index"], rows)
+
+    t = table_by_header(k, ['Group', 'Channels', 'Subscribers, Nov 15', 'Nov 26', 'Dec 6', 'Dec 16', 'Total change, Nov 15 to Dec 16', 'Median channel change'])
+    assert len(t["rows"]) == 3
+    rows = []
+    for r in t["rows"]:
+        n, s1, s2, s3, s4, tot, med = num(r[1]), num(r[2]), num(r[3]), num(r[4]), num(r[5]), num(r[6]), num(r[7])
+        assert all(isinstance(v, int) and v > 0 for v in (n, s1, s2, s3, s4)), r
+        assert abs((s4 - s1) / s1 * 100 - tot) <= 0.006, r
+        rows.append([r[0], n, s1, s2, s3, s4, tot, med])
+    out["subscribers.csv"] = write_csv(
+        d / "subscribers.csv",
+        ["group", "channels", "subscribers_nov_15", "subscribers_nov_26", "subscribers_dec_6", "subscribers_dec_16",
+         "total_change_nov_15_to_dec_16_pct", "median_channel_change_pct"], rows)
+
+    t = table_by_header(k, ['Posts per day', 'Iraqi, days 1 to 10', 'Iraqi, days 21 to 30', 'Iraqi channels', 'Comparison, days 21 to 30', 'Comparison channels'])
+    assert len(t["rows"]) == 4
+    rows = []
+    for r in t["rows"]:
+        a1, a2, n1, c2, n2 = num(r[1]), num(r[2]), num(r[3]), num(r[4]), num(r[5])
+        assert isinstance(n1, int) and isinstance(n2, int) and n1 > 0 and n2 > 0, r
+        rows.append([r[0], a1, a2, n1, c2, n2])
+    out["by_posting_frequency.csv"] = write_csv(
+        d / "by_posting_frequency.csv",
+        ["posts_per_day", "iraqi_median_change_days_1_to_10_pct", "iraqi_median_change_days_21_to_30_pct", "iraqi_channels",
+         "comparison_median_change_days_21_to_30_pct", "comparison_channels"], rows)
+    return out
+
+
 BUILDERS = {
     "social-follower-percentiles-2026-10": build_follower_percentiles,
     "kick-twitch-category-viewing-2026-09-26": build_kick_twitch_viewing,
@@ -1129,6 +1198,7 @@ BUILDERS = {
     "game-awards-2026-nominees-kick-twitch": build_game_awards_nominees,
     "vevo-share-of-artist-youtube-channels-2026-12": build_vevo_share,
     "kick-slots-viewer-counts-2026-09-to-12": build_kick_slots,
+    "iraq-telegram-block-2026-one-month": build_iraq_telegram_one_month,
 }
 
 
@@ -1349,6 +1419,28 @@ def checks() -> list[str]:
     expect("Kick slots, highest week share", max(float(r["share_of_kick_watch_time_pct"]) for r in sw), 13.8, 0.001)
     expect("Kick slots, lowest week share", min(float(r["share_of_kick_watch_time_pct"]) for r in sw), 3.2, 0.001)
     expect("Kick slots, last week watch hours", float(sw[-1]["slots_watch_hours_million"]), 9.99, 0.001)
+
+    iw = {r["group"]: r for r in rows_of(OUT / "iraq-telegram-block-2026-one-month" / "window_comparison.csv")}
+    expect("Iraq Telegram one month, window rows", len(iw), 4)
+    expect("Iraq Telegram one month, Iraqi days 1 to 10", float(iw["Iraqi channels"]["median_change_days_1_to_10_pct"]), -23.7, 0.001)
+    expect("Iraq Telegram one month, Iraqi days 21 to 30", float(iw["Iraqi channels"]["median_change_days_21_to_30_pct"]), -17.6, 0.001)
+    expect("Iraq Telegram one month, comparison days 21 to 30", float(iw["Both comparison groups"]["median_change_days_21_to_30_pct"]), -1.6, 0.001)
+    expect("Iraq Telegram one month, Iraqi lost more than 20%", float(iw["Iraqi channels"]["share_lost_more_than_20_pct_days_21_to_30"]), 44.9, 0.001)
+    expect("Iraq Telegram one month, comparison channels", int(iw["Both comparison groups"]["channels_days_21_to_30"]), 1344)
+    iwk = rows_of(OUT / "iraq-telegram-block-2026-one-month" / "weekly_index.csv")
+    expect("Iraq Telegram one month, weekly rows", len(iwk), 6)
+    expect("Iraq Telegram one month, days covered", sum(int(r["days"]) for r in iwk), 31)
+    expect("Iraq Telegram one month, index on 17 Dec", float(iwk[-1]["iraqi_channels_average_daily_index"]), 78.8, 0.001)
+    isb = {r["group"]: r for r in rows_of(OUT / "iraq-telegram-block-2026-one-month" / "subscribers.csv")}
+    expect("Iraq Telegram one month, subscriber rows", len(isb), 3)
+    expect("Iraq Telegram one month, Iraqi channels with subscriber counts", int(isb["Iraqi channels"]["channels"]), 106)
+    expect("Iraq Telegram one month, Iraqi subscribers Nov 15", int(isb["Iraqi channels"]["subscribers_nov_15"]), 32651467)
+    expect("Iraq Telegram one month, Iraqi subscribers Dec 16", int(isb["Iraqi channels"]["subscribers_dec_16"]), 32475245)
+    expect("Iraq Telegram one month, Iraqi median channel change", float(isb["Iraqi channels"]["median_channel_change_pct"]), -0.52, 0.001)
+    ifq = rows_of(OUT / "iraq-telegram-block-2026-one-month" / "by_posting_frequency.csv")
+    expect("Iraq Telegram one month, posting frequency rows", len(ifq), 4)
+    expect("Iraq Telegram one month, Iraqi channels in the bands", sum(int(r["iraqi_channels"]) for r in ifq), 125)
+    expect("Iraq Telegram one month, rarely posting Iraqi days 21 to 30", float(ifq[0]["iraqi_median_change_days_21_to_30_pct"]), 4.3, 0.001)
 
     xp = rows_of(OUT / "x-engagement-benchmarks-2026-10" / "engagement_rate_percentiles.csv")
     if int(xp[0]["accounts"]) != 152187:

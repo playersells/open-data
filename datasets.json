@@ -558,5 +558,34 @@
    "title": "Kick slots viewer counts, September to December 2026: watch time, hours streamed and the four days the counts fell",
    "url": "https://playersells.com/learn/kick-slots-viewer-counts-fell-in-four-steps-while-streams-stayed-live"
   }
+ },
+ {
+  "slug": "iraq-telegram-block-2026-one-month",
+  "title": "Iraq's Telegram block, one month on: views per post and subscribers of Iraqi channels, 17 November to 17 December 2026",
+  "summary": "A month after Iraq's Communications and Media Commission blocked Telegram on 16 November 2026, the median Iraqi channel in the PlayerSells panel showed 17.6% fewer views per post in days 21 to 30 (7 to 16 December) than in the ten days before the order, while 1,344 comparison channels moved -1.6%. That is a partial recovery from -23.7% in days 1 to 10. This dataset is the one-month follow-up to iraq-telegram-block-2026-channel-views. It has the median change in views per post in three ten-day windows, the weekly average of the daily index up to 17 December, the day after the commission said the block would stay in place indefinitely, combined subscriber counts on four dates, and the change by how often a channel posts. The median Iraqi channel lost 0.52% of its subscribers over the month.",
+  "measured": "Daily readings of public channel previews (last reading of each day, UTC), each channel compared with its own 6 to 15 November 2026 median, 17 November to 17 December 2026; subscriber counts on 15 November, 26 November, 6 December and 16 December 2026",
+  "temporal_coverage": "2026-10-27/2026-12-17",
+  "keywords": [
+   "telegram",
+   "iraq",
+   "internet censorship",
+   "platform block",
+   "channel views",
+   "messaging apps",
+   "middle east"
+  ],
+  "files": {
+   "window_comparison.csv": 4,
+   "weekly_index.csv": 6,
+   "subscribers.csv": 3,
+   "by_posting_frequency.csv": 4
+  },
+  "published_at": [
+   "https://playersells.com/learn/iraq-telegram-block-one-month-later-channel-views-measured"
+  ],
+  "cite": {
+   "title": "Iraq's Telegram block, one month on: views per post and subscribers of Iraqi channels, 17 November to 17 December 2026",
+   "url": "https://playersells.com/learn/iraq-telegram-block-one-month-later-channel-views-measured"
+  }
  }
 ]

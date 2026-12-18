@@ -1,0 +1,184 @@
+{
+ "url": "https://playersells.com/learn/iraq-telegram-block-one-month-later-channel-views-measured",
+ "retrieved_at": "2026-12-18T08:19:35Z",
+ "tables": [
+  {
+   "header": [
+    "Group",
+    "Days 1 to 10 (Nov 17 to 26)",
+    "Days 11 to 20 (Nov 27 to Dec 6)",
+    "Days 21 to 30 (Dec 7 to 16)",
+    "Lost more than 20%, days 21 to 30",
+    "Channels, days 21 to 30"
+   ],
+   "rows": [
+    [
+     "Iraqi channels",
+     "-23.7%",
+     "-17.9%",
+     "-17.6%",
+     "44.9%",
+     "127"
+    ],
+    [
+     "Arabic, another country named",
+     "-2.1%",
+     "-5.6%",
+     "-9.0%",
+     "31.1%",
+     "161"
+    ],
+    [
+     "Arabic, no country named",
+     "+1.0%",
+     "+0.5%",
+     "-0.8%",
+     "25.8%",
+     "1,183"
+    ],
+    [
+     "Both comparison groups",
+     "+0.7%",
+     "+0.2%",
+     "-1.6%",
+     "26.4%",
+     "1,344"
+    ]
+   ]
+  },
+  {
+   "header": [
+    "Week of the block",
+    "Days",
+    "Iraqi channels (average daily index)",
+    "Comparison channels (average daily index)"
+   ],
+   "rows": [
+    [
+     "Week 1: November 17 to November 23",
+     "7",
+     "82.9",
+     "101.0"
+    ],
+    [
+     "Week 2: November 24 to November 30",
+     "7",
+     "79.8",
+     "100.5"
+    ],
+    [
+     "Week 3: December 1 to December 7",
+     "7",
+     "85.1",
+     "100.2"
+    ],
+    [
+     "Week 4: December 8 to December 14",
+     "7",
+     "84.4",
+     "99.0"
+    ],
+    [
+     "Last days: December 15 to December 16",
+     "2",
+     "81.7",
+     "98.8"
+    ],
+    [
+     "December 17 (day after the extension)",
+     "1",
+     "78.8",
+     "98.4"
+    ]
+   ]
+  },
+  {
+   "header": [
+    "Group",
+    "Channels",
+    "Subscribers, Nov 15",
+    "Nov 26",
+    "Dec 6",
+    "Dec 16",
+    "Total change, Nov 15 to Dec 16",
+    "Median channel change"
+   ],
+   "rows": [
+    [
+     "Iraqi channels",
+     "106",
+     "32,651,467",
+     "32,631,423",
+     "32,593,456",
+     "32,475,245",
+     "-0.54%",
+     "-0.52%"
+    ],
+    [
+     "Arabic, another country named",
+     "138",
+     "30,804,415",
+     "30,675,199",
+     "30,566,674",
+     "30,507,539",
+     "-0.96%",
+     "-1.27%"
+    ],
+    [
+     "Arabic, no country named",
+     "1,115",
+     "296,365,333",
+     "297,942,519",
+     "296,932,733",
+     "296,529,796",
+     "+0.06%",
+     "-1.30%"
+    ]
+   ]
+  },
+  {
+   "header": [
+    "Posts per day",
+    "Iraqi, days 1 to 10",
+    "Iraqi, days 21 to 30",
+    "Iraqi channels",
+    "Comparison, days 21 to 30",
+    "Comparison channels"
+   ],
+   "rows": [
+    [
+     "Less than 1 post a day",
+     "+3.5%",
+     "+4.3%",
+     "32",
+     "+5.2%",
+     "514"
+    ],
+    [
+     "1 to under 5",
+     "-29.7%",
+     "-24.2%",
+     "37",
+     "-9.3%",
+     "296"
+    ],
+    [
+     "5 to under 20",
+     "-27.9%",
+     "-21.9%",
+     "29",
+     "-10.9%",
+     "267"
+    ],
+    [
+     "20 or more",
+     "-29.0%",
+     "-28.0%",
+     "27",
+     "-13.2%",
+     "253"
+    ]
+   ]
+  }
+ ]
+}
