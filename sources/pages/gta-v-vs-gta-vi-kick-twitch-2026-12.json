@@ -1,0 +1,193 @@
+{
+ "url": "https://playersells.com/learn/is-gta-v-more-watched-than-gta-vi-on-kick-and-twitch-one-month-later",
+ "retrieved_at": "2026-12-22T08:13:11Z",
+ "tables": [
+  {
+   "header": [
+    "Period (2026)",
+    "GTA V, hours watched a day",
+    "GTA VI, hours watched a day",
+    "GTA V share of Kick",
+    "GTA VI share of Kick"
+   ],
+   "rows": [
+    [
+     "October 21 to November 17 (before launch)",
+     "2.84 million",
+     "0.01 million",
+     "15.4%",
+     "0.1%"
+    ],
+    [
+     "November 18 to 24 (launch week)",
+     "1.95 million",
+     "11.56 million",
+     "7.8%",
+     "46.4%"
+    ],
+    [
+     "November 25 to 30",
+     "2.58 million",
+     "3.86 million",
+     "13.0%",
+     "19.5%"
+    ],
+    [
+     "December 1 to 10",
+     "2.47 million",
+     "1.83 million",
+     "11.3%",
+     "8.4%"
+    ],
+    [
+     "December 17 to 21",
+     "2.99 million",
+     "1.37 million",
+     "11.7%",
+     "5.4%"
+    ]
+   ]
+  },
+  {
+   "header": [
+    "Day (2026)",
+    "GTA V, hours watched",
+    "GTA VI, hours watched"
+   ],
+   "rows": [
+    [
+     "December 9",
+     "0.66 million",
+     "0.99 million"
+    ],
+    [
+     "December 10",
+     "0.45 million",
+     "0.98 million"
+    ],
+    [
+     "December 13 (event opens)",
+     "1.83 million",
+     "0.45 million"
+    ],
+    [
+     "December 17",
+     "1.36 million",
+     "0.86 million"
+    ],
+    [
+     "December 18",
+     "1.15 million",
+     "0.74 million"
+    ],
+    [
+     "December 19",
+     "1.35 million",
+     "0.88 million"
+    ],
+    [
+     "December 20",
+     "1.26 million",
+     "0.63 million"
+    ],
+    [
+     "December 21 (server maintenance)",
+     "0.45 million",
+     "0.66 million"
+    ]
+   ]
+  },
+  {
+   "header": [
+    "Channel language",
+    "GTA V a day, December 1 to 10",
+    "GTA VI a day, December 1 to 10",
+    "GTA V a day, December 17 to 21",
+    "GTA VI a day, December 17 to 21"
+   ],
+   "rows": [
+    [
+     "English",
+     "689",
+     "720",
+     "803",
+     "593"
+    ],
+    [
+     "Arabic",
+     "819",
+     "145",
+     "862",
+     "209"
+    ],
+    [
+     "Thai",
+     "479",
+     "3",
+     "587",
+     "1"
+    ],
+    [
+     "Spanish",
+     "154",
+     "335",
+     "245",
+     "232"
+    ],
+    [
+     "Turkish",
+     "126",
+     "134",
+     "175",
+     "96"
+    ],
+    [
+     "Portuguese",
+     "57",
+     "248",
+     "79",
+     "68"
+    ],
+    [
+     "Polish",
+     "20",
+     "59",
+     "74",
+     "23"
+    ]
+   ]
+  },
+  {
+   "header": [
+    "Kick channels",
+    "Channels",
+    "Live December 17 to 21",
+    "Had a GTA V day",
+    "Had a GTA VI day"
+   ],
+   "rows": [
+    [
+     "Streamed GTA VI in launch week",
+     "50,987",
+     "35.3%",
+     "2.7%",
+     "14.6%"
+    ],
+    [
+     "GTA V regulars before launch",
+     "7,969",
+     "59.6%",
+     "45.0%",
+     "6.3%"
+    ],
+    [
+     "GTA V regulars who streamed GTA VI in launch week",
+     "1,991",
+     "71.7%",
+     "42.3%",
+     "20.6%"
+    ]
+   ]
+  }
+ ]
+}

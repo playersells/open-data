@@ -1,0 +1,159 @@
+{
+ "title": "GTA V vs GTA VI on Kick and Twitch",
+ "subtitle": "Hours watched of the two games on Kick by period, language and streamer group, and on Twitch's top streams by day",
+ "id": "playersells/gta-v-vs-gta-vi-kick-twitch-2026-12",
+ "licenses": [
+  {
+   "name": "CC-BY-4.0"
+  }
+ ],
+ "keywords": [
+  "gta v",
+  "gta vi",
+  "gta 6",
+  "kick",
+  "twitch",
+  "live streaming",
+  "watch time"
+ ],
+ "description": "One month after GTA VI came out, GTA V streams on Kick drew 2.99 million hours of watch time a day and GTA VI streams 1.37 million (17 to 21 December 2026). GTA V has led on Kick every day since 2 December. Among Twitch's top streams GTA VI led until a Japanese GTA V streamer event opened on 13 December and was ahead again on 21 December. This dataset holds the two games' hours by period and share on Kick, daily hours on Twitch around the event, Kick hours by channel language, and what launch-week GTA VI streamers and GTA V regulars streamed a month later.\n\nKick: every channel in the live directory is read every 15 minutes. One record per channel per UTC day holds average viewers, minutes live and the main category; hours watched are viewers multiplied by time live.\n\nTwitch: up to 30 streams per category are read at each pass, so totals describe the top streams of each game and not all of Twitch.\n\nCheck against the raw readings of 17 to 21 December, counting categories directly: the GTA V to GTA VI ratio on Kick is 2.34 to 1, against 2.18 to 1 in the daily records used here.\n\nGTA V regulars are channels with GTA V as their main game on at least 7 of the 28 days from 21 October to 17 November. Launch week is 18 to 24 November in UTC days. Aggregates only; no channel is named.\n\nLimitations:\n- Readings were missed from 11 to 16 December. Both games were read in the same passes, so which one led is unaffected, but hour totals for those days are too low.\n- Kick readings appear to have been more complete since 17 December: recorded time per live channel rose from 2.12 to 2.55 hours a day while the number of live channels hardly changed. Compare the two games within a period, or shares between periods, not hours across that date.\n- Viewer counts are the numbers the platforms display; artificial viewers cannot be removed.\n- Kick has one category for GTA V, so roleplay servers and ordinary play cannot be separated.\n- The last window is five days long. Occasional streamers are easier to miss in it.\n- PlayerSells collects these numbers with its own crawlers. They describe what those crawlers read, not a census of any platform.\n- Counts shown by the platforms (followers, subscribers, views, viewers) are taken as displayed. PlayerSells cannot separate real people from bots, embedded players or inflated counts.\n\nPublished at https://playersells.com/learn/is-gta-v-more-watched-than-gta-vi-on-kick-and-twitch-one-month-later\n\nSource: PlayerSells (https://playersells.com). License CC BY 4.0.",
+ "resources": [
+  {
+   "path": "kick_periods.csv",
+   "description": "Average hours watched a day and share of all Kick watch time for GTA V and GTA VI in five periods.",
+   "schema": {
+    "fields": [
+     {
+      "name": "period",
+      "type": "string",
+      "description": "Period label as published"
+     },
+     {
+      "name": "date_from",
+      "type": "datetime",
+      "description": "First day, UTC"
+     },
+     {
+      "name": "date_to",
+      "type": "datetime",
+      "description": "Last day, UTC"
+     },
+     {
+      "name": "gta_v_million_hours_per_day",
+      "type": "number",
+      "description": "GTA V, million hours watched a day"
+     },
+     {
+      "name": "gta_vi_million_hours_per_day",
+      "type": "number",
+      "description": "GTA VI, million hours watched a day"
+     },
+     {
+      "name": "gta_v_share_of_kick_pct",
+      "type": "number",
+      "description": "GTA V share of all Kick hours watched, percent"
+     },
+     {
+      "name": "gta_vi_share_of_kick_pct",
+      "type": "number",
+      "description": "GTA VI share of all Kick hours watched, percent"
+     }
+    ]
+   }
+  },
+  {
+   "path": "twitch_top_streams_daily.csv",
+   "description": "Hours watched of the two games among Twitch's top streams (up to 30 per category at each reading) on eight days around the VCR STORY event.",
+   "schema": {
+    "fields": [
+     {
+      "name": "date",
+      "type": "datetime",
+      "description": "Day, UTC"
+     },
+     {
+      "name": "gta_v_million_hours",
+      "type": "number",
+      "description": "GTA V, million hours watched"
+     },
+     {
+      "name": "gta_vi_million_hours",
+      "type": "number",
+      "description": "GTA VI, million hours watched"
+     },
+     {
+      "name": "note",
+      "type": "string",
+      "description": "Event note as published, empty on other days"
+     }
+    ]
+   }
+  },
+  {
+   "path": "kick_languages.csv",
+   "description": "Thousands of hours watched a day on Kick by the language set on the channel, in two periods.",
+   "schema": {
+    "fields": [
+     {
+      "name": "channel_language",
+      "type": "string",
+      "description": "Language set on the channel"
+     },
+     {
+      "name": "gta_v_thousand_hours_per_day_dec_1_to_10",
+      "type": "integer",
+      "description": "GTA V, 1 to 10 December"
+     },
+     {
+      "name": "gta_vi_thousand_hours_per_day_dec_1_to_10",
+      "type": "integer",
+      "description": "GTA VI, 1 to 10 December"
+     },
+     {
+      "name": "gta_v_thousand_hours_per_day_dec_17_to_21",
+      "type": "integer",
+      "description": "GTA V, 17 to 21 December"
+     },
+     {
+      "name": "gta_vi_thousand_hours_per_day_dec_17_to_21",
+      "type": "integer",
+      "description": "GTA VI, 17 to 21 December"
+     }
+    ]
+   }
+  },
+  {
+   "path": "kick_streamer_groups.csv",
+   "description": "What three groups of Kick channels streamed on 17 to 21 December 2026.",
+   "schema": {
+    "fields": [
+     {
+      "name": "group",
+      "type": "string",
+      "description": "Channel group"
+     },
+     {
+      "name": "channels",
+      "type": "integer",
+      "description": "Channels in the group"
+     },
+     {
+      "name": "live_dec_17_to_21_pct",
+      "type": "number",
+      "description": "Share live at least once on 17 to 21 December, percent"
+     },
+     {
+      "name": "had_gta_v_day_pct",
+      "type": "number",
+      "description": "Share with at least one day with GTA V as the main game, percent"
+     },
+     {
+      "name": "had_gta_vi_day_pct",
+      "type": "number",
+      "description": "Share with at least one day with GTA VI as the main game, percent"
+     }
+    ]
+   }
+  }
+ ]
+}

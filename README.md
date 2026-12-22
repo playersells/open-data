@@ -28,6 +28,7 @@ Every number in this repository is also published on playersells.com, on the pag
 | [vevo-share-of-artist-youtube-channels-2026-12](datasets/vevo-share-of-artist-youtube-channels-2026-12) | How much of 126 artists' YouTube channel views sit on Vevo-hosted videos, by artist channel size, and the Vevo-hosted share of videos added by year | 1 Jan 2014 to 11 Dec 2026 |
 | [kick-slots-viewer-counts-2026-09-to-12](datasets/kick-slots-viewer-counts-2026-09-to-12) | Kick slots watch time, hours streamed and viewer counts: share of Kick watch time by period and week, the four days the counts fell, and channels by viewer band | 2 Sep to 10 Dec 2026 |
 | [iraq-telegram-block-2026-one-month](datasets/iraq-telegram-block-2026-one-month) | Iraq's Telegram block one month on: views per post of Iraqi channels in three ten-day windows, the weekly index up to 17 Dec (the extension came on 16 Dec), subscribers and posting frequency | 27 Oct to 17 Dec 2026 |
+| [gta-v-vs-gta-vi-kick-twitch-2026-12](datasets/gta-v-vs-gta-vi-kick-twitch-2026-12) | GTA V against GTA VI a month after launch: hours watched on Kick by period, language and streamer group, and on Twitch's top streams by day | 21 Oct to 21 Dec 2026 |
 
 Browse the catalogue, with download links and a citation line for every dataset, at [playersells.com/open-data](https://playersells.com/open-data).
 

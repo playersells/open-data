@@ -587,5 +587,34 @@
    "title": "Iraq's Telegram block, one month on: views per post and subscribers of Iraqi channels, 17 November to 17 December 2026",
    "url": "https://playersells.com/learn/iraq-telegram-block-one-month-later-channel-views-measured"
   }
+ },
+ {
+  "slug": "gta-v-vs-gta-vi-kick-twitch-2026-12",
+  "title": "GTA V against GTA VI on Kick and Twitch, one month after the GTA VI launch, 21 October to 21 December 2026",
+  "summary": "One month after GTA VI came out, GTA V streams on Kick drew 2.99 million hours of watch time a day and GTA VI streams 1.37 million (17 to 21 December 2026). GTA V has led on Kick every day since 2 December. Among Twitch's top streams GTA VI led until a Japanese GTA V streamer event opened on 13 December and was ahead again on 21 December. This dataset holds the two games' hours by period and share on Kick, daily hours on Twitch around the event, Kick hours by channel language, and what launch-week GTA VI streamers and GTA V regulars streamed a month later.",
+  "measured": "15-minute readings of Kick's live directory and of up to 30 streams per Twitch category, stored as one record per channel per UTC day, 21 October to 21 December 2026",
+  "temporal_coverage": "2026-10-21/2026-12-21",
+  "keywords": [
+   "gta v",
+   "gta vi",
+   "gta 6",
+   "kick",
+   "twitch",
+   "live streaming",
+   "watch time"
+  ],
+  "files": {
+   "kick_periods.csv": 5,
+   "twitch_top_streams_daily.csv": 8,
+   "kick_languages.csv": 7,
+   "kick_streamer_groups.csv": 3
+  },
+  "published_at": [
+   "https://playersells.com/learn/is-gta-v-more-watched-than-gta-vi-on-kick-and-twitch-one-month-later"
+  ],
+  "cite": {
+   "title": "GTA V against GTA VI on Kick and Twitch, one month after the GTA VI launch, 21 October to 21 December 2026",
+   "url": "https://playersells.com/learn/is-gta-v-more-watched-than-gta-vi-on-kick-and-twitch-one-month-later"
+  }
  }
 ]

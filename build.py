@@ -73,6 +73,7 @@ PAGES = {
     "vevo-share-artist-channels-2026-12": "/learn/how-much-of-an-artists-youtube-channel-is-vevo-126-artists-measured",
     "kick-slots-viewer-counts-2026-09-to-12": "/learn/kick-slots-viewer-counts-fell-in-four-steps-while-streams-stayed-live",
     "iraq-telegram-block-2026-one-month": "/learn/iraq-telegram-block-one-month-later-channel-views-measured",
+    "gta-v-vs-gta-vi-kick-twitch-2026-12": "/learn/is-gta-v-more-watched-than-gta-vi-on-kick-and-twitch-one-month-later",
 }
 X_INSIGHTS_JSON = "/insights/data.json"
 # Kaggle dataset ids are <owner>/<slug>; the owner is the Kaggle username or organisation.
@@ -1178,6 +1179,48 @@ def build_iraq_telegram_one_month(d: Path) -> dict:
     return out
 
 
+def build_gta_v_vs_vi(d: Path) -> dict:
+    """GTA V against GTA VI on Kick and Twitch, 21 Oct to 21 Dec 2026 (published 22 Dec 2026)."""
+    out = {}
+    k = "gta-v-vs-gta-vi-kick-twitch-2026-12"
+    mil = lambda s: float(re.fullmatch(r"(\d+\.\d+) million", s).group(1))
+    spans = [("2026-10-21", "2026-11-17"), ("2026-11-18", "2026-11-24"), ("2026-11-25", "2026-11-30"), ("2026-12-01", "2026-12-10"), ("2026-12-17", "2026-12-21")]
+
+    t = table_by_header(k, ['Period (2026)', 'GTA V, hours watched a day', 'GTA VI, hours watched a day', 'GTA V share of Kick', 'GTA VI share of Kick'])
+    assert len(t["rows"]) == len(spans)
+    rows = [[r[0], lo, hi, mil(r[1]), mil(r[2]), num(r[3]), num(r[4])] for r, (lo, hi) in zip(t["rows"], spans)]
+    for r in rows:
+        assert r[0].startswith(dt.date.fromisoformat(r[1]).strftime("%B ") + str(int(r[1][8:]))), r
+    out["kick_periods.csv"] = write_csv(
+        d / "kick_periods.csv",
+        ["period", "date_from", "date_to", "gta_v_million_hours_per_day", "gta_vi_million_hours_per_day", "gta_v_share_of_kick_pct", "gta_vi_share_of_kick_pct"], rows)
+
+    t = table_by_header(k, ['Day (2026)', 'GTA V, hours watched', 'GTA VI, hours watched'])
+    rows = []
+    for r in t["rows"]:
+        mm = re.fullmatch(r"December (\d+)(?: \((.+)\))?", r[0])
+        rows.append([f"2026-12-{int(mm.group(1)):02d}", mil(r[1]), mil(r[2]), mm.group(2) or ""])
+    assert len(rows) == 8
+    out["twitch_top_streams_daily.csv"] = write_csv(
+        d / "twitch_top_streams_daily.csv", ["date", "gta_v_million_hours", "gta_vi_million_hours", "note"], rows)
+
+    t = table_by_header(k, ['Channel language', 'GTA V a day, December 1 to 10', 'GTA VI a day, December 1 to 10', 'GTA V a day, December 17 to 21', 'GTA VI a day, December 17 to 21'])
+    rows = [[r[0]] + [num(x) for x in r[1:]] for r in t["rows"]]
+    assert len(rows) == 7 and all(isinstance(x, int) for r in rows for x in r[1:])
+    out["kick_languages.csv"] = write_csv(
+        d / "kick_languages.csv",
+        ["channel_language", "gta_v_thousand_hours_per_day_dec_1_to_10", "gta_vi_thousand_hours_per_day_dec_1_to_10",
+         "gta_v_thousand_hours_per_day_dec_17_to_21", "gta_vi_thousand_hours_per_day_dec_17_to_21"], rows)
+
+    t = table_by_header(k, ['Kick channels', 'Channels', 'Live December 17 to 21', 'Had a GTA V day', 'Had a GTA VI day'])
+    rows = [[r[0]] + [num(x) for x in r[1:]] for r in t["rows"]]
+    assert len(rows) == 3
+    out["kick_streamer_groups.csv"] = write_csv(
+        d / "kick_streamer_groups.csv",
+        ["group", "channels", "live_dec_17_to_21_pct", "had_gta_v_day_pct", "had_gta_vi_day_pct"], rows)
+    return out
+
+
 BUILDERS = {
     "social-follower-percentiles-2026-10": build_follower_percentiles,
     "kick-twitch-category-viewing-2026-09-26": build_kick_twitch_viewing,
@@ -1199,6 +1242,7 @@ BUILDERS = {
     "vevo-share-of-artist-youtube-channels-2026-12": build_vevo_share,
     "kick-slots-viewer-counts-2026-09-to-12": build_kick_slots,
     "iraq-telegram-block-2026-one-month": build_iraq_telegram_one_month,
+    "gta-v-vs-gta-vi-kick-twitch-2026-12": build_gta_v_vs_vi,
 }
 
 
@@ -1441,6 +1485,20 @@ def checks() -> list[str]:
     expect("Iraq Telegram one month, posting frequency rows", len(ifq), 4)
     expect("Iraq Telegram one month, Iraqi channels in the bands", sum(int(r["iraqi_channels"]) for r in ifq), 125)
     expect("Iraq Telegram one month, rarely posting Iraqi days 21 to 30", float(ifq[0]["iraqi_median_change_days_21_to_30_pct"]), 4.3, 0.001)
+
+    gv = rows_of(OUT / "gta-v-vs-gta-vi-kick-twitch-2026-12" / "kick_periods.csv")
+    expect("GTA V vs GTA VI, period rows", len(gv), 5)
+    expect("GTA V vs GTA VI, GTA V hours a day 17 to 21 Dec", float(gv[-1]["gta_v_million_hours_per_day"]), 2.99, 0.001)
+    expect("GTA V vs GTA VI, GTA VI hours a day 17 to 21 Dec", float(gv[-1]["gta_vi_million_hours_per_day"]), 1.37, 0.001)
+    expect("GTA V vs GTA VI, GTA V share 17 to 21 Dec", float(gv[-1]["gta_v_share_of_kick_pct"]), 11.7, 0.001)
+    gt = {r["date"]: r for r in rows_of(OUT / "gta-v-vs-gta-vi-kick-twitch-2026-12" / "twitch_top_streams_daily.csv")}
+    expect("GTA V vs GTA VI, Twitch days", len(gt), 8)
+    expect("GTA V vs GTA VI, Twitch GTA V 13 Dec", float(gt["2026-12-13"]["gta_v_million_hours"]), 1.83, 0.001)
+    gl = rows_of(OUT / "gta-v-vs-gta-vi-kick-twitch-2026-12" / "kick_languages.csv")
+    expect("GTA V vs GTA VI, languages where GTA V leads 17 to 21 Dec", sum(int(r["gta_v_thousand_hours_per_day_dec_17_to_21"]) > int(r["gta_vi_thousand_hours_per_day_dec_17_to_21"]) for r in gl), 7)
+    gs = rows_of(OUT / "gta-v-vs-gta-vi-kick-twitch-2026-12" / "kick_streamer_groups.csv")
+    expect("GTA V vs GTA VI, launch week GTA VI channels", int(gs[0]["channels"]), 50987)
+    expect("GTA V vs GTA VI, launch week channels with a GTA VI day", float(gs[0]["had_gta_vi_day_pct"]), 14.6, 0.001)
 
     xp = rows_of(OUT / "x-engagement-benchmarks-2026-10" / "engagement_rate_percentiles.csv")
     if int(xp[0]["accounts"]) != 152187:
