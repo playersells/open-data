@@ -1,0 +1,169 @@
+{
+ "title": "Streaming on Christmas 2026, Kick and Twitch",
+ "subtitle": "Watch time by day, audience change of channels that went live, live channels by language and the emptiest hours",
+ "id": "playersells/christmas-2026-streaming-kick-twitch",
+ "licenses": [
+  {
+   "name": "CC-BY-4.0"
+  }
+ ],
+ "keywords": [
+  "christmas",
+  "holidays",
+  "kick",
+  "twitch",
+  "live streaming",
+  "watch time",
+  "streamers"
+ ],
+ "description": "On 25 December 2026 watch time was 19.6% lower on Kick and 22.0% lower among Twitch's top streams than on the median day of the week before. Channels that went live kept their audience: the median change against their own week before was +1.4% on Kick and +5.9% on Twitch. The fall came mostly from regular streamers who did not go live. This dataset holds watch time by day, audience change by channel size, the share of regular channels that were live by language, and the hour at which Polish, German, French and Italian channels were most absent.\n\nKick: every channel in the live directory is read every 15 minutes. One record per channel per UTC day holds average viewers and minutes live; hours watched are viewers multiplied by time live.\n\nTwitch: up to 30 streams per category are read at each pass, so totals describe the top streams and not all of Twitch.\n\nBase week: 17 to 23 December. Regular channels were live on at least five of its seven days. Audience change covers regular channels with a usual audience of 10 or more viewers.\n\nOrdinary weeks: the same steps with base weeks starting 15, 22 and 29 October and 5 November 2026, followed by the Thursday and Friday after each. Aggregates only; no channel is named.\n\nLimitations:\n- Streamers who chose to go live on Christmas may differ from those who did not. The figures describe the channels that streamed.\n- On Twitch a regular channel that streamed outside the top 30 of its category looks absent.\n- One Christmas, on a Friday. Days are UTC, so 25 December includes the evening of 24 December in the Americas.\n- A streamer who uses both platforms counts twice in the language table.\n- Viewer counts are the numbers the platforms display; artificial viewers cannot be removed.\n- PlayerSells collects these numbers with its own crawlers. They describe what those crawlers read, not a census of any platform.\n- Counts shown by the platforms (followers, subscribers, views, viewers) are taken as displayed. PlayerSells cannot separate real people from bots, embedded players or inflated counts.\n\nPublished at https://playersells.com/learn/do-streamers-lose-viewers-on-christmas-day-kick-twitch-measured\n\nSource: PlayerSells (https://playersells.com). License CC BY 4.0.",
+ "resources": [
+  {
+   "path": "watch_time_by_day.csv",
+   "description": "Hours watched on 24 to 28 December 2026 and the change against the median day of 17 to 23 December.",
+   "schema": {
+    "fields": [
+     {
+      "name": "date",
+      "type": "datetime",
+      "description": "Day, UTC"
+     },
+     {
+      "name": "kick_million_hours",
+      "type": "number",
+      "description": "Kick, million hours watched"
+     },
+     {
+      "name": "kick_change_vs_week_before_pct",
+      "type": "number",
+      "description": "Kick, change against the median day of 17 to 23 December, percent"
+     },
+     {
+      "name": "twitch_top_streams_million_hours",
+      "type": "number",
+      "description": "Twitch top streams, million hours watched"
+     },
+     {
+      "name": "twitch_change_vs_week_before_pct",
+      "type": "number",
+      "description": "Twitch top streams, change against the median day of 17 to 23 December, percent"
+     }
+    ]
+   }
+  },
+  {
+   "path": "audience_of_live_channels.csv",
+   "description": "Regular channels that streamed on 25 December: average viewers against the channel's own median in the week before, by usual audience, with the same figure for ordinary Fridays.",
+   "schema": {
+    "fields": [
+     {
+      "name": "platform",
+      "type": "string",
+      "description": "Kick or Twitch"
+     },
+     {
+      "name": "usual_audience",
+      "type": "string",
+      "description": "Median average viewers in the base week"
+     },
+     {
+      "name": "channels_live_dec_25",
+      "type": "integer",
+      "description": "Channels in the group that streamed on 25 December"
+     },
+     {
+      "name": "median_change_in_viewers_pct",
+      "type": "number",
+      "description": "Median change in average viewers, percent"
+     },
+     {
+      "name": "ordinary_friday_median_change_pct",
+      "type": "number",
+      "description": "Same measure, average of four ordinary Fridays, percent"
+     },
+     {
+      "name": "lost_more_than_a_fifth_pct",
+      "type": "number",
+      "description": "Share of channels that lost more than a fifth of their viewers, percent"
+     },
+     {
+      "name": "ordinary_friday_lost_more_than_a_fifth_pct",
+      "type": "number",
+      "description": "Same measure, average of four ordinary Fridays, percent"
+     }
+    ]
+   }
+  },
+  {
+   "path": "live_channels_by_language.csv",
+   "description": "Share of regular channels (Kick and Twitch together) that were live on 24 and 25 December, by the language set on the channel.",
+   "schema": {
+    "fields": [
+     {
+      "name": "channel_language",
+      "type": "string",
+      "description": "Language set on the channel"
+     },
+     {
+      "name": "regular_channels",
+      "type": "integer",
+      "description": "Channels live on at least five of the seven days from 17 to 23 December"
+     },
+     {
+      "name": "live_dec_24_pct",
+      "type": "number",
+      "description": "Live on Thursday 24 December, percent"
+     },
+     {
+      "name": "live_ordinary_thursday_pct",
+      "type": "number",
+      "description": "Live on the Thursday after an ordinary base week, average of four, percent"
+     },
+     {
+      "name": "live_dec_25_pct",
+      "type": "number",
+      "description": "Live on Friday 25 December, percent"
+     },
+     {
+      "name": "live_ordinary_friday_pct",
+      "type": "number",
+      "description": "Live on the Friday after an ordinary base week, average of four, percent"
+     }
+    ]
+   }
+  },
+  {
+   "path": "emptiest_hours_twitch.csv",
+   "description": "The hour with the largest shortfall of live channels among Twitch's top streams, by channel language, against the same hour on 22, 23 and 28 December.",
+   "schema": {
+    "fields": [
+     {
+      "name": "channel_language",
+      "type": "string",
+      "description": "Language set on the channel"
+     },
+     {
+      "name": "emptiest_hour_dec_24_cet",
+      "type": "string",
+      "description": "Start of the hour on 24 December, Central European Time"
+     },
+     {
+      "name": "live_channels_change_dec_24_pct",
+      "type": "number",
+      "description": "Live channels in that hour against the usual number, percent"
+     },
+     {
+      "name": "emptiest_hour_dec_25_10_to_18_cet",
+      "type": "string",
+      "description": "Start of the emptiest hour between 10:00 and 17:59 on 25 December, Central European Time"
+     },
+     {
+      "name": "live_channels_change_dec_25_pct",
+      "type": "number",
+      "description": "Live channels in that hour against the usual number, percent"
+     }
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,251 @@
+{
+ "url": "https://playersells.com/learn/do-streamers-lose-viewers-on-christmas-day-kick-twitch-measured",
+ "retrieved_at": "2026-12-29T08:29:35Z",
+ "tables": [
+  {
+   "header": [
+    "Day (2026)",
+    "Kick, hours watched",
+    "Kick, against the week before",
+    "Twitch top streams, hours watched",
+    "Twitch, against the week before"
+   ],
+   "rows": [
+    [
+     "December 24",
+     "22.43 million",
+     "-7.1%",
+     "23.03 million",
+     "-16.5%"
+    ],
+    [
+     "December 25",
+     "19.40 million",
+     "-19.6%",
+     "21.52 million",
+     "-22.0%"
+    ],
+    [
+     "December 26",
+     "21.41 million",
+     "-11.3%",
+     "23.63 million",
+     "-14.3%"
+    ],
+    [
+     "December 27",
+     "21.66 million",
+     "-10.3%",
+     "27.07 million",
+     "-1.9%"
+    ],
+    [
+     "December 28",
+     "21.49 million",
+     "-11.0%",
+     "27.34 million",
+     "-0.9%"
+    ]
+   ]
+  },
+  {
+   "header": [
+    "Platform and usual audience",
+    "Channels live on December 25",
+    "Median change in viewers",
+    "Ordinary Friday",
+    "Lost more than a fifth",
+    "Ordinary Friday"
+   ],
+   "rows": [
+    [
+     "Kick, 10 to 99 viewers",
+     "4,440",
+     "0.0%",
+     "-0.5%",
+     "23.9%",
+     "26.0%"
+    ],
+    [
+     "Kick, 100 to 999 viewers",
+     "1,765",
+     "+1.7%",
+     "-1.1%",
+     "22.6%",
+     "23.6%"
+    ],
+    [
+     "Kick, 1,000 or more viewers",
+     "330",
+     "+4.4%",
+     "-1.1%",
+     "16.4%",
+     "21.0%"
+    ],
+    [
+     "Twitch, 10 to 99 viewers",
+     "6,093",
+     "+6.2%",
+     "-2.8%",
+     "16.9%",
+     "23.1%"
+    ],
+    [
+     "Twitch, 100 to 999 viewers",
+     "2,281",
+     "+5.5%",
+     "-4.0%",
+     "16.1%",
+     "23.1%"
+    ],
+    [
+     "Twitch, 1,000 or more viewers",
+     "399",
+     "+6.2%",
+     "-5.7%",
+     "15.8%",
+     "25.2%"
+    ]
+   ]
+  },
+  {
+   "header": [
+    "Channel language",
+    "Regular channels",
+    "Live on December 24",
+    "Ordinary Thursday",
+    "Live on December 25",
+    "Ordinary Friday"
+   ],
+   "rows": [
+    [
+     "Italian",
+     "661",
+     "59.6%",
+     "73.7%",
+     "40.1%",
+     "69.2%"
+    ],
+    [
+     "Portuguese",
+     "5,279",
+     "65.7%",
+     "75.8%",
+     "45.0%",
+     "71.8%"
+    ],
+    [
+     "Spanish",
+     "11,002",
+     "66.1%",
+     "73.2%",
+     "46.3%",
+     "69.3%"
+    ],
+    [
+     "French",
+     "2,415",
+     "53.2%",
+     "68.8%",
+     "43.7%",
+     "65.5%"
+    ],
+    [
+     "Polish",
+     "1,209",
+     "51.1%",
+     "71.4%",
+     "47.2%",
+     "67.0%"
+    ],
+    [
+     "English",
+     "35,654",
+     "68.5%",
+     "72.1%",
+     "57.5%",
+     "68.6%"
+    ],
+    [
+     "German",
+     "2,155",
+     "58.4%",
+     "68.8%",
+     "57.9%",
+     "67.0%"
+    ],
+    [
+     "Japanese",
+     "1,909",
+     "72.6%",
+     "69.8%",
+     "68.4%",
+     "67.6%"
+    ],
+    [
+     "Turkish",
+     "4,045",
+     "72.7%",
+     "71.2%",
+     "70.5%",
+     "69.4%"
+    ],
+    [
+     "Russian",
+     "3,976",
+     "71.6%",
+     "69.6%",
+     "70.0%",
+     "67.5%"
+    ],
+    [
+     "Arabic",
+     "2,094",
+     "74.9%",
+     "72.8%",
+     "72.1%",
+     "68.0%"
+    ]
+   ]
+  },
+  {
+   "header": [
+    "Channel language",
+    "Emptiest hour on December 24",
+    "Live channels then",
+    "Emptiest hour from 10:00 to 17:59 on December 25",
+    "Live channels then"
+   ],
+   "rows": [
+    [
+     "Polish",
+     "18:00",
+     "-75.3%",
+     "17:00",
+     "-8.9%"
+    ],
+    [
+     "German",
+     "19:00",
+     "-49.9%",
+     "17:00",
+     "-6.6%"
+    ],
+    [
+     "French",
+     "21:00",
+     "-59.4%",
+     "12:00",
+     "-39.9%"
+    ],
+    [
+     "Italian",
+     "22:00",
+     "-61.8%",
+     "14:00",
+     "-59.8%"
+    ]
+   ]
+  }
+ ]
+}

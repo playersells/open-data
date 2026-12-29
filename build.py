@@ -74,6 +74,7 @@ PAGES = {
     "kick-slots-viewer-counts-2026-09-to-12": "/learn/kick-slots-viewer-counts-fell-in-four-steps-while-streams-stayed-live",
     "iraq-telegram-block-2026-one-month": "/learn/iraq-telegram-block-one-month-later-channel-views-measured",
     "gta-v-vs-gta-vi-kick-twitch-2026-12": "/learn/is-gta-v-more-watched-than-gta-vi-on-kick-and-twitch-one-month-later",
+    "christmas-2026-streaming-kick-twitch": "/learn/do-streamers-lose-viewers-on-christmas-day-kick-twitch-measured",
 }
 X_INSIGHTS_JSON = "/insights/data.json"
 # Kaggle dataset ids are <owner>/<slug>; the owner is the Kaggle username or organisation.
@@ -1221,6 +1222,44 @@ def build_gta_v_vs_vi(d: Path) -> dict:
     return out
 
 
+def build_christmas_2026(d: Path) -> dict:
+    """Streaming on Christmas 2026 on Kick and Twitch, 17 to 28 Dec 2026 (published 29 Dec 2026)."""
+    out = {}
+    k = "christmas-2026-streaming-kick-twitch"
+    mil = lambda s: float(re.fullmatch(r"(\d+\.\d+) million", s).group(1))
+    pct = lambda s: float(re.fullmatch(r"([+-]?\d+\.\d)%", s).group(1))
+    cnt = lambda s: int(s.replace(",", ""))
+
+    t = table_by_header(k, ['Day (2026)', 'Kick, hours watched', 'Kick, against the week before', 'Twitch top streams, hours watched', 'Twitch, against the week before'])
+    rows = [[f"2026-12-{int(r[0].split()[1]):02d}", mil(r[1]), pct(r[2]), mil(r[3]), pct(r[4])] for r in t["rows"]]
+    assert len(rows) == 5
+    out["watch_time_by_day.csv"] = write_csv(
+        d / "watch_time_by_day.csv",
+        ["date", "kick_million_hours", "kick_change_vs_week_before_pct", "twitch_top_streams_million_hours", "twitch_change_vs_week_before_pct"], rows)
+
+    t = table_by_header(k, ['Platform and usual audience', 'Channels live on December 25', 'Median change in viewers', 'Ordinary Friday', 'Lost more than a fifth', 'Ordinary Friday'])
+    rows = [r[0].split(", ", 1) + [cnt(r[1])] + [pct(x) for x in r[2:]] for r in t["rows"]]
+    assert len(rows) == 6 and all(len(r) == 7 for r in rows)
+    out["audience_of_live_channels.csv"] = write_csv(
+        d / "audience_of_live_channels.csv",
+        ["platform", "usual_audience", "channels_live_dec_25", "median_change_in_viewers_pct", "ordinary_friday_median_change_pct", "lost_more_than_a_fifth_pct", "ordinary_friday_lost_more_than_a_fifth_pct"], rows)
+
+    t = table_by_header(k, ['Channel language', 'Regular channels', 'Live on December 24', 'Ordinary Thursday', 'Live on December 25', 'Ordinary Friday'])
+    rows = [[r[0], cnt(r[1])] + [pct(x) for x in r[2:]] for r in t["rows"]]
+    assert len(rows) == 11
+    out["live_channels_by_language.csv"] = write_csv(
+        d / "live_channels_by_language.csv",
+        ["channel_language", "regular_channels", "live_dec_24_pct", "live_ordinary_thursday_pct", "live_dec_25_pct", "live_ordinary_friday_pct"], rows)
+
+    t = table_by_header(k, ['Channel language', 'Emptiest hour on December 24', 'Live channels then', 'Emptiest hour from 10:00 to 17:59 on December 25', 'Live channels then'])
+    rows = [[r[0], r[1], pct(r[2]), r[3], pct(r[4])] for r in t["rows"]]
+    assert len(rows) == 4
+    out["emptiest_hours_twitch.csv"] = write_csv(
+        d / "emptiest_hours_twitch.csv",
+        ["channel_language", "emptiest_hour_dec_24_cet", "live_channels_change_dec_24_pct", "emptiest_hour_dec_25_10_to_18_cet", "live_channels_change_dec_25_pct"], rows)
+    return out
+
+
 BUILDERS = {
     "social-follower-percentiles-2026-10": build_follower_percentiles,
     "kick-twitch-category-viewing-2026-09-26": build_kick_twitch_viewing,
@@ -1243,6 +1282,7 @@ BUILDERS = {
     "kick-slots-viewer-counts-2026-09-to-12": build_kick_slots,
     "iraq-telegram-block-2026-one-month": build_iraq_telegram_one_month,
     "gta-v-vs-gta-vi-kick-twitch-2026-12": build_gta_v_vs_vi,
+    "christmas-2026-streaming-kick-twitch": build_christmas_2026,
 }
 
 
@@ -1499,6 +1539,18 @@ def checks() -> list[str]:
     gs = rows_of(OUT / "gta-v-vs-gta-vi-kick-twitch-2026-12" / "kick_streamer_groups.csv")
     expect("GTA V vs GTA VI, launch week GTA VI channels", int(gs[0]["channels"]), 50987)
     expect("GTA V vs GTA VI, launch week channels with a GTA VI day", float(gs[0]["had_gta_vi_day_pct"]), 14.6, 0.001)
+
+    cw = {r["date"]: r for r in rows_of(OUT / "christmas-2026-streaming-kick-twitch" / "watch_time_by_day.csv")}
+    expect("Christmas 2026, days", len(cw), 5)
+    expect("Christmas 2026, Kick change 25 Dec", float(cw["2026-12-25"]["kick_change_vs_week_before_pct"]), -19.6, 0.001)
+    expect("Christmas 2026, Twitch change 25 Dec", float(cw["2026-12-25"]["twitch_change_vs_week_before_pct"]), -22.0, 0.001)
+    ca = rows_of(OUT / "christmas-2026-streaming-kick-twitch" / "audience_of_live_channels.csv")
+    expect("Christmas 2026, Twitch 1,000+ median change", float(ca[-1]["median_change_in_viewers_pct"]), 6.2, 0.001)
+    cl = {r["channel_language"]: r for r in rows_of(OUT / "christmas-2026-streaming-kick-twitch" / "live_channels_by_language.csv")}
+    expect("Christmas 2026, languages", len(cl), 11)
+    expect("Christmas 2026, Italian channels live 25 Dec", float(cl["Italian"]["live_dec_25_pct"]), 40.1, 0.001)
+    ch = {r["channel_language"]: r for r in rows_of(OUT / "christmas-2026-streaming-kick-twitch" / "emptiest_hours_twitch.csv")}
+    expect("Christmas 2026, Polish low 24 Dec", float(ch["Polish"]["live_channels_change_dec_24_pct"]), -75.3, 0.001)
 
     xp = rows_of(OUT / "x-engagement-benchmarks-2026-10" / "engagement_rate_percentiles.csv")
     if int(xp[0]["accounts"]) != 152187:

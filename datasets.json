@@ -616,5 +616,34 @@
    "title": "GTA V against GTA VI on Kick and Twitch, one month after the GTA VI launch, 21 October to 21 December 2026",
    "url": "https://playersells.com/learn/is-gta-v-more-watched-than-gta-vi-on-kick-and-twitch-one-month-later"
   }
+ },
+ {
+  "slug": "christmas-2026-streaming-kick-twitch",
+  "title": "Live streaming on Christmas 2026: watch time, live channels and audiences on Kick and Twitch, 17 to 28 December 2026",
+  "summary": "On 25 December 2026 watch time was 19.6% lower on Kick and 22.0% lower among Twitch's top streams than on the median day of the week before. Channels that went live kept their audience: the median change against their own week before was +1.4% on Kick and +5.9% on Twitch. The fall came mostly from regular streamers who did not go live. This dataset holds watch time by day, audience change by channel size, the share of regular channels that were live by language, and the hour at which Polish, German, French and Italian channels were most absent.",
+  "measured": "15-minute readings of Kick's live directory and of up to 30 streams per Twitch category, stored as one record per channel per UTC day, 17 to 28 December 2026, with four ordinary weeks from 15 October to 13 November 2026 for comparison",
+  "temporal_coverage": "2026-12-17/2026-12-28",
+  "keywords": [
+   "christmas",
+   "holidays",
+   "kick",
+   "twitch",
+   "live streaming",
+   "watch time",
+   "streamers"
+  ],
+  "files": {
+   "watch_time_by_day.csv": 5,
+   "audience_of_live_channels.csv": 6,
+   "live_channels_by_language.csv": 11,
+   "emptiest_hours_twitch.csv": 4
+  },
+  "published_at": [
+   "https://playersells.com/learn/do-streamers-lose-viewers-on-christmas-day-kick-twitch-measured"
+  ],
+  "cite": {
+   "title": "Live streaming on Christmas 2026: watch time, live channels and audiences on Kick and Twitch, 17 to 28 December 2026",
+   "url": "https://playersells.com/learn/do-streamers-lose-viewers-on-christmas-day-kick-twitch-measured"
+  }
  }
 ]
